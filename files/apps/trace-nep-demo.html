@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACE-NeP Presentation Demo</title>
+<style>
+:root{
+  --bg:#EEF2F5; --surface:#FFFFFF; --surface-2:#F5F8FA; --surface-3:#E9EFF3;
+  --ink:#0F2233; --ink-2:#465B6B; --ink-3:#6E8292; --line:#D7E0E7; --line-2:#C3CFD8;
+  --navy:#0E2A44; --navy-2:#163B5C;
+  --accent:#0B6E8A; --accent-2:#0A5A71; --accent-wash:#E0F0F5; --accent-ink:#fff;
+  --ok:#1F7A4D; --ok-wash:#E2F3EA;
+  --warn:#8A5300; --warn-wash:#FCEFD6;
+  --crit:#B42318; --crit-wash:#FCE3E0;
+  --info:#3B4FB8; --info-wash:#E7EAFB;
+  --why:#6B3FA0; --why-wash:#F1EAFB;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --r:12px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.45rem;line-height:1.2;letter-spacing:-.01em}
+h2{font-size:1.05rem;line-height:1.25}
+h3{font-size:.95rem}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.small{font-size:.84rem}
+.xs{font-size:.75rem}
+.label{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink-3)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.stack{display:flex;flex-direction:column;gap:12px}
+.grow{flex:1 1 auto;min-width:0}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid #0a1f33}
+.top-in{max-width:1400px;margin:auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#1aa3c2,#0b6e8a);display:grid;place-items:center;font-weight:800;font-size:.8rem;letter-spacing:.02em}
+.brand b{font-size:1.05rem;letter-spacing:.01em}
+.brand .sub{font-size:.75rem;color:#A9C1D6}
+.modes{display:inline-flex;background:#0a2136;border:1px solid #24496c;border-radius:10px;padding:3px;gap:2px}
+.modes button{border:0;background:transparent;color:#BFD3E4;padding:7px 14px;border-radius:7px;font-weight:600;font-size:.88rem;min-height:36px}
+.modes button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.whytoggle{display:inline-flex;align-items:center;gap:8px;border:1px solid #4b2f73;background:#2b1946;color:#E6D8FA;border-radius:99px;padding:6px 12px;font-weight:600;font-size:.84rem}
+.whytoggle[aria-pressed="true"]{background:#7C4DBF;border-color:#9B72D6;color:#fff}
+.whytoggle .dot{width:9px;height:9px;border-radius:50%;background:#B794F4}
+.mockbanner{background:#FFF7E0;color:#6B4A00;border-bottom:1px solid #F0DDA8;font-size:.8rem;text-align:center;padding:5px 12px}
+
+.page{max-width:1400px;margin:auto;padding:22px 18px 60px}
+
+/* ---------- shared ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card.tight{padding:12px}
+.btn{border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:9px 16px;font-weight:600;min-height:42px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-2)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--accent);padding-inline:8px}
+.btn.block{width:100%}
+.btn.sm{min-height:32px;padding:5px 10px;font-size:.84rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:.74rem;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.pill.ok{background:var(--ok-wash);color:var(--ok)}
+.pill.warn{background:var(--warn-wash);color:var(--warn)}
+.pill.crit{background:var(--crit-wash);color:var(--crit)}
+.pill.info{background:var(--info-wash);color:var(--info)}
+.pill.neutral{background:var(--surface-3);color:var(--ink-2)}
+.pill.accent{background:var(--accent-wash);color:var(--accent-2)}
+.pill.why{background:var(--why-wash);color:var(--why)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line-2);background:var(--surface);border-radius:99px;padding:6px 12px;min-height:36px;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.seg{display:inline-flex;background:var(--surface-3);border-radius:9px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:7px;font-weight:600;font-size:.84rem;color:var(--ink-2);min-height:32px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.notice{display:flex;gap:10px;padding:11px 12px;border-radius:10px;background:var(--accent-wash);font-size:.86rem;align-items:flex-start}
+.notice.warn{background:var(--warn-wash)}
+.notice.crit{background:var(--crit-wash)}
+.notice.why{background:var(--why-wash);color:#3e2266}
+.notice svg{flex:none;margin-top:1px}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.tablewrap{overflow-x:auto}
+.why-tag{display:inline-flex;align-items:center;gap:5px;background:var(--why-wash);color:var(--why);border:1px dashed #B79BE0;border-radius:8px;padding:3px 8px;font-size:.74rem;font-weight:600}
+.why-list{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.why-item{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;background:var(--why-wash);border:1px dashed #C6AEEA;border-radius:9px;padding:8px 10px;font-size:.8rem;color:#33204f}
+.why-item b{font-weight:700;color:var(--why)}
+.why-src{grid-column:2;font-size:.72rem;color:#6b5a86}
+
+/* ---------- patient: phone ---------- */
+.ptwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;justify-items:center}
+@media(min-width:980px){.ptwrap{grid-template-columns:420px minmax(0,1fr);justify-items:stretch;align-items:start}}
+.phone{width:400px;max-width:100%;background:#0d1b26;border-radius:46px;padding:12px;box-shadow:0 24px 60px rgba(14,42,68,.28),0 0 0 1px #24384a inset}
+.screen{background:var(--surface-2);border-radius:36px;overflow:hidden;height:800px;display:flex;flex-direction:column;position:relative}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:12px 26px 4px;font-size:.78rem;font-weight:700;background:var(--surface)}
+.notch{width:110px;height:24px;background:#0d1b26;border-radius:0 0 14px 14px;position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.appbar{background:var(--surface);padding:6px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line)}
+.appbar .t{font-weight:700;font-size:1rem}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent-wash);color:var(--accent-2);display:grid;place-items:center;font-weight:700;font-size:.8rem;border:0}
+.pcontent{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 6px 16px}
+.tabbar button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.68rem;font-weight:600;color:var(--ink-3);padding:4px 0;min-height:48px}
+.tabbar button[aria-current="page"]{color:var(--accent)}
+.tabbar .fab{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;margin-top:-20px;box-shadow:0 6px 16px rgba(11,110,138,.4)}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.hero{background:linear-gradient(135deg,#0B6E8A,#0E2A44);color:#fff;border-radius:16px;padding:16px}
+.hero .muted{color:#CFE5EE}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.86rem}
+.kv dt{color:var(--ink-3)}
+.kv dd{margin:0}
+.progress{display:flex;gap:4px}
+.progress i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.progress i.on{background:var(--accent)}
+.nrs{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}
+.nrs button{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;min-height:38px;padding:0;font-family:var(--mono);font-weight:600;font-size:.86rem}
+.nrs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.nrs-ends{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-3);margin-top:3px}
+.likert{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.likert.four{grid-template-columns:repeat(4,1fr)}
+.likert button{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;min-height:44px;font-size:.7rem;line-height:1.15;padding:3px}
+.likert button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.qblock{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qblock:last-child{border-bottom:0}
+.qtext{font-weight:600;font-size:.9rem}
+.radiolist{display:flex;flex-direction:column;gap:5px}
+.radiolist button{text-align:left;border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:9px 12px;font-size:.88rem}
+.radiolist button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-wash);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.stepper button{border:0;background:var(--surface-3);width:40px;height:40px;font-size:1.2rem;font-weight:700}
+.stepper output{min-width:52px;text-align:center;font-family:var(--mono);font-weight:700;font-size:1.05rem}
+.medcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.medcard .nm{font-weight:700}
+.mapbox{display:flex;gap:14px;align-items:flex-start;justify-content:center}
+.mapbox svg{width:150px;height:auto;display:block}
+[data-region]{fill:#E3EAEF;stroke:#B4C4CF;stroke-width:1.5;cursor:pointer;transition:fill .12s}
+[data-region]:hover{fill:var(--accent-wash)}
+[data-region].on{fill:var(--accent);stroke:var(--accent-2)}
+.sheet{position:absolute;inset:0;background:rgba(10,25,38,.45);display:flex;align-items:flex-end;z-index:5}
+.sheet-in{background:var(--surface);width:100%;border-radius:20px 20px 0 0;padding:16px;max-height:86%;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.84rem;font-weight:600}
+.input,select.input,textarea.input{border:1px solid var(--line-2);background:var(--surface);border-radius:9px;padding:9px 10px;min-height:40px;width:100%}
+textarea.input{min-height:70px;resize:vertical}
+.sidepanel{display:flex;flex-direction:column;gap:14px;max-width:640px}
+.listrow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.listrow:last-child{border-bottom:0}
+.ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none}
+
+/* ---------- clinician ---------- */
+.clin{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:1100px){.clin{grid-template-columns:270px minmax(0,1fr)}}
+.queue{background:var(--navy);color:#fff;border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px;align-self:start}
+.queue .label{color:#8FB0CB}
+.qitem{border:1px solid #24496c;background:#12324f;border-radius:10px;padding:10px;text-align:left;color:#fff;display:flex;flex-direction:column;gap:4px}
+.qitem[aria-current="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.qitem .small{color:inherit;opacity:.8}
+.cmain{display:flex;flex-direction:column;gap:16px;min-width:0}
+.chead{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:flex-end}
+.facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--ink-2);margin-top:4px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media(min-width:1180px){.cgrid{grid-template-columns:minmax(0,1fr) 380px}}
+.headline{font-size:1.08rem;line-height:1.45;max-width:75ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:1px}
+.stat .v{font-size:1.5rem;font-weight:750;line-height:1.1}
+.stat .d{font-size:.78rem;color:var(--ink-2)}
+.chart-wrap{position:relative}
+.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:.78rem;box-shadow:0 6px 18px rgba(0,0,0,.16);min-width:150px;z-index:3}
+.flag{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.flag.hit{background:var(--warn-wash);border-color:#EBCB91}
+.flag .what{font-weight:650}
+.flag .why{grid-column:2;font-size:.82rem;color:var(--ink-2)}
+.opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;background:var(--surface)}
+.opt .pill{white-space:normal;text-align:right;max-width:45%}
+.opt .src{font-size:.74rem;color:var(--ink-3)}
+.level{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.level div{border-radius:8px;padding:6px 7px;font-size:.68rem;line-height:1.2;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-3)}
+.level div.on{background:var(--accent-wash);border-color:var(--accent);color:var(--accent-2);font-weight:700}
+.level div.park{background:repeating-linear-gradient(45deg,#f6f6f6,#f6f6f6 6px,#eee 6px,#eee 12px)}
+.bar{position:relative;height:8px;border-radius:4px;background:var(--surface-3)}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--accent)}
+.bar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.cfgrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.cfgrow:last-child{border-bottom:0}
+.cfgrow input[type=number]{width:68px;border:1px solid var(--line-2);border-radius:8px;padding:5px 7px;font-family:var(--mono)}
+.cfgrow input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+
+/* ---------- trail ---------- */
+.trail{display:flex;flex-direction:column;gap:18px}
+.spectrum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.lvl{border-radius:12px;padding:14px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:6px;position:relative}
+.lvl.built{border:2px solid var(--accent);background:var(--accent-wash)}
+.lvl.parked{background:repeating-linear-gradient(45deg,#fbfbfb,#fbfbfb 8px,#f1f1f1 8px,#f1f1f1 16px)}
+.riskbar{height:6px;border-radius:3px;background:linear-gradient(90deg,#2E9E6B,#E2B33C,#E0752D,#C73A2E)}
+.status-built{color:var(--ok);font-weight:700}
+.status-parked{color:var(--warn);font-weight:700}
+.status-next{color:var(--info);font-weight:700}
+.status-out{color:var(--ink-3);font-weight:700}
+.filterbar{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ---------- guided walkthrough ---------- */
+.tourbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid #2f6b55;background:#14533f;color:#DDF5EA;border-radius:99px;padding:6px 14px;font-weight:700;font-size:.84rem}
+.tourfab[aria-pressed="true"]{display:none}
+.tourfab{position:fixed;right:20px;bottom:20px;z-index:55;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:10px 18px;font-size:.9rem}
+.tourbtn[aria-pressed="true"]{background:#2E9E6B;color:#fff}
+.tour{position:fixed;right:20px;bottom:20px;width:400px;max-width:calc(100vw - 40px);z-index:60;background:#0E2A44;color:#EAF2F7;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px}
+.tour .k{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#7FD0E2}
+.tour h3{font-size:1.1rem;color:#fff}
+.tour p{font-size:.9rem;line-height:1.45;color:#CFE0EC}
+.tour .src{font-size:.76rem;color:#C9B2EA}
+.tour .bar{height:4px;border-radius:2px;background:#24496c;overflow:hidden}
+.tour .bar i{display:block;height:100%;background:#7FD0E2}
+.tour .btns{display:flex;justify-content:space-between;gap:8px;margin-top:2px}
+.tour button{border:1px solid #3c6a92;background:transparent;color:#fff;border-radius:9px;padding:7px 14px;font-weight:600;min-height:38px}
+.tour button.go{background:#7FD0E2;border-color:#7FD0E2;color:#0E2A44}
+.tour.left{right:auto;left:20px}
+.tour-hi{scroll-margin-top:130px;outline:4px solid #7C4DBF!important;outline-offset:4px;border-radius:14px;box-shadow:0 0 0 12px rgba(124,77,191,.18)!important;transition:outline-color .2s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">TN</div>
+      <div><b>TRACE-NeP</b><div class="sub">Tracking, Recording and Community Experience for Neuropathic Pain · Version 2 prototype</div></div>
+    </div>
+    <div class="row">
+      <div class="modes" role="group" aria-label="Choose a view">
+        <button type="button" data-mode="patient" aria-pressed="true">Patient app</button>
+        <button type="button" data-mode="clin" aria-pressed="false">Clinician workspace</button>
+        <button type="button" data-mode="trail" aria-pressed="false">Design trail</button>
+      </div>
+      <button type="button" class="whytoggle" id="whyBtn" aria-pressed="false"><span class="dot"></span>Show why it's built this way</button>
+    </div>
+  </div>
+</header>
+<button type="button" class="tourbtn tourfab" id="tourBtn" aria-pressed="false">▶ Guided walkthrough</button>
+<div class="mockbanner">Prototype for LMP 2348H · fictional patients, care-team roles and data · entries reset on reload · nothing is transmitted</div>
+<main class="page">
+  <section id="v-patient" aria-label="Patient app"></section>
+  <section id="v-clin" aria-label="Clinician workspace" hidden></section>
+  <section id="v-trail" aria-label="Design trail" hidden></section>
+</main>
+<script>
+(function(){
+'use strict';
+/* =========================================================
+   helpers
+   ========================================================= */
+const $=(s,r)=>(r||document).querySelector(s);
+const _ap=Element.prototype.append;Element.prototype.append=function(...k){return _ap.apply(this,k.flat(Infinity).filter(x=>x!=null&&x!==false));};
+const _rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...k){return _rc.apply(this,k.flat(Infinity).filter(x=>x!=null&&x!==false));};
+function h(tag,props,...kids){
+  const n=tag.startsWith('svg:')?document.createElementNS('http://www.w3.org/2000/svg',tag.slice(4)):document.createElement(tag);
+  for(const k in (props||{})){const v=props[k];if(v===false||v==null)continue;
+    if(k==='class')n.setAttribute('class',v);else if(k==='text')n.textContent=v;else if(k==='html')n.innerHTML=v;
+    else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v);}
+  for(const c of kids.flat(Infinity)){if(c==null||c===false)continue;n.append(c.nodeType?c:document.createTextNode(String(c)));}
+  return n;}
+const svg=(t,p,...k)=>h('svg:'+t,p,...k);
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const f1=x=>x==null?'n/a':(Math.round(x*10)/10).toFixed(1);
+const pct=x=>x==null?'n/a':(x>0?'+':x<0?'−':'')+Math.abs(Math.round(x))+'%';
+const signed=x=>x==null?'n/a':(x>0?'+':x<0?'−':'±')+Math.abs(Math.round(x*10)/10).toFixed(1);
+const startOfDay=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const TODAY=startOfDay(new Date());
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const ago=e=>Math.round((TODAY-e.date)/86400000);
+const fmt=(d,long)=>d.toLocaleDateString('en-CA',long?{weekday:'short',month:'short',day:'numeric'}:{month:'short',day:'numeric'});
+const sev=n=>n===0?'None':n<=3?'Mild':n<=6?'Moderate':'Severe';
+function screenScore(answers, keys) {
+  return keys.every(key=>Number.isInteger(answers[key]))
+    ? keys.reduce((sum,key)=>sum+answers[key],0) : null;
+}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const ICON={
+  info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01',
+  alert:'M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+  home:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',
+  pill:'M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7zM8.5 8.5l7 7',
+  bolt:'M13 2 4 14h7l-1 8 9-12h-7z',
+  cal:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  plus:'M12 5v14M5 12h14',
+  heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z',
+  lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+  phone:'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z',
+  check:'M20 6 9 17l-5-5',
+  chart:'M3 3v18h18M7 15l4-4 3 3 5-6',
+  user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'
+};
+const icon=(p,s)=>svg('svg',{width:s||18,height:s||18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'},svg('path',{d:ICON[p]||p}));
+
+/* =========================================================
+   instrument content (placeholder wording, free or licence-pending)
+   ========================================================= */
+const QUALITIES=['Burning','Electric shocks','Stabbing','Shooting','Pins and needles','Tingling','Numbness','Pressure','Painful to light touch','Painful with cold'];
+const PATTERNS=['Mostly constant','Comes in attacks','Worse at night'];
+const INTERF=[['activities','Doing your usual activities'],['chores','Work or household chores'],['social','Time with family or friends'],['enjoy','Enjoying things'],['sleep','Sleeping']];
+const LIK5=['Not at all','A little bit','Somewhat','Quite a bit','Very much'];
+const PHQ=[['interest','Little interest or pleasure in doing things'],['down','Feeling down, depressed or hopeless']];
+const GAD=[['nervous','Feeling nervous, anxious or on edge'],['worry','Not being able to stop or control worrying']];
+const FREQ4=['Not at all','Several days','More than half the days','Nearly every day'];
+const PGIC=['Very much improved','Much improved','Minimally improved','No change','Minimally worse','Much worse','Very much worse'];
+const SIDEFX=['Drowsiness','Dizziness','Unsteady or near-fall','Fall','Foggy thinking','Nausea','Dry mouth','Rash','Swelling (ankles)','Weight gain','Double or blurred vision'];
+const SAFETY_FX=['Unsteady or near-fall','Fall','Rash','Double or blurred vision'];
+const TRIGGERS=['Chewing','Talking','Light touch','Brushing teeth','Cold wind','Washing face','No clear trigger'];
+
+/* =========================================================
+   medicine reference (drug CLASS level; WHO DDD for the burden demo)
+   ========================================================= */
+const DRUGS={
+  carbamazepine:{name:'Carbamazepine',cls:'Anticonvulsant (sodium-channel)',ddd:1000,w:3},
+  oxcarbazepine:{name:'Oxcarbazepine',cls:'Anticonvulsant (sodium-channel)',ddd:1000,w:3},
+  gabapentin:{name:'Gabapentin',cls:'Gabapentinoid',ddd:1800,w:2},
+  pregabalin:{name:'Pregabalin',cls:'Gabapentinoid',ddd:300,w:2},
+  duloxetine:{name:'Duloxetine',cls:'SNRI',ddd:60,w:2},
+  amitriptyline:{name:'Amitriptyline',cls:'Tricyclic antidepressant',ddd:75,w:2.5},
+  baclofen:{name:'Baclofen',cls:'Muscle relaxant (GABA-B)',ddd:50,w:2},
+  acetaminophen:{name:'Acetaminophen',cls:'Simple analgesic',ddd:3000,w:1}
+};
+
+/* =========================================================
+   mock patients
+   ========================================================= */
+const REVIEWER='R. Patel, RN (fictional)';
+function buildPatient(def){
+  const r=rng(def.seed), out=[];
+  for(let d=0;d<90;d++){
+    const a=89-d;
+    if(def.stopAfter!=null && a<def.stopAfter) continue;
+    if(r()<def.skip && a>1 && !(def.keep||[]).includes(d)) continue;
+    const base=def.curve(d);
+    const avg=clamp(Math.round(base+(r()-.5)*1.8),0,10);
+    const worst=clamp(avg+1+Math.round(r()*2.2),0,10);
+    const now=clamp(avg+Math.round((r()-.5)*2.6),0,10);
+    const e={date:addDays(TODAY,-a),d,avg,worst,now,regions:def.regions(d),qualities:def.qual(d,r),pattern:def.pattern(d),
+      sleep:clamp(Math.round(def.sleep(d)+(r()-.5)*2),0,10),attacks:def.attacks?clamp(Math.round(def.attacks(d)+(r()-.5)*2.4),0,30):null,note:''};
+    if(d%7===def.fullDay||a===0){ /* weekly full check-in */
+      e.full=true;
+      e.interf=Object.fromEntries(INTERF.map(([k])=>[k,clamp(Math.round(def.interf(d,k)+(r()-.5)*1.2),1,5)]));
+      e.mood=def.mood(d);
+      e.pgic=def.pgic(d);
+      e.sidefx=def.sidefx(d);
+      e.adherence=def.adh?def.adh(d):'As prescribed';
+    }
+    if(def.notes&&def.notes[d]) e.note=def.notes[d];
+    out.push(e);
+  }
+  return out;
+}
+const lerp=(a,b,t)=>a+(b-a)*clamp(t,0,1);
+const PATIENTS=[
+ {id:'chris',scenario:'Responding, with a safety flag',name:'Chris K.',age:58,sex:'Female',gender:'Woman',preg:'Not applicable (post-menopausal)',
+  dx:'Classical trigeminal neuralgia, right V2–V3',dxKey:'tn',clinic:'Pain program (proposed partner site, mock)',visit:14,
+  intake:'DN4 at intake (clinician-administered). MRI: neurovascular contact, right CN V.',
+  meds:[
+   {drug:'carbamazepine',events:[{d:15,mg:400,txt:'Started 200 mg twice daily'},{d:77,mg:600,txt:'Increased to 300 mg twice daily'}],current:true,freq:'Twice daily'},
+   {drug:'acetaminophen',events:[{d:-200,mg:1000,txt:'As needed, about 2 times a week'}],current:true,freq:'As needed',prn:true}
+  ],
+  prior:[{drug:'gabapentin',when:'Mar to Jun 2025',maxmg:900,stop:'Side effects (dizziness, drowsiness); little benefit'}],
+  def:{seed:58101,skip:.12,fullDay:5,keep:[77,84,15],
+   curve:d=>d<15?7.3:d<29?lerp(7.3,5.0,(d-15)/14):d<56?5.0:d<77?lerp(5.0,6.5,(d-56)/14):lerp(6.5,3.8,(d-77)/6),
+   attacks:d=>d<15?9:d<29?lerp(9,4,(d-15)/14):d<56?4:d<77?lerp(4,7,(d-56)/14):lerp(7,2,(d-77)/6),
+   regions:()=>['face-V2-R','face-V3-R'],
+   qual:(d,r)=>['Electric shocks','Stabbing'].concat(r()<.4?['Painful to light touch']:[]),
+   pattern:()=> 'Comes in attacks',
+   sleep:d=>d<77?4.5:3.5,
+   interf:(d,k)=>{const b=d<15?4:d<56?3:d<77?3.6:2.2;return k==='social'?b-0.5:b;},
+   mood:d=>({interest:d<77?1:1,down:1,nervous:1,worry:d<77?2:1}),
+   pgic:d=>d<15?null:d<56?'Minimally improved':d<77?'No change':'Much improved',
+   sidefx:d=>d<15?[]:d<77?[['Drowsiness',1]]:[['Dizziness',2],['Drowsiness',2]].concat(d>=82?[['Unsteady or near-fall',2]]:[]),
+   notes:{15:'Started carbamazepine today.',62:'Attacks coming back, worse when eating.',77:'Dose increased at clinic call.',84:'Nearly fell getting up at night. Felt very dizzy.'}
+  }},
+ {id:'daniel',scenario:'Not responding; missing check-ins',name:'Daniel O.',age:64,sex:'Male',gender:'Man',preg:'Not applicable',
+  dx:'Painful diabetic peripheral neuropathy, both feet',dxKey:'pdn',clinic:'Pain program (proposed partner site, mock)',visit:6,
+  intake:'DN4 at intake. HbA1c managed by family physician.',
+  meds:[{drug:'duloxetine',events:[{d:20,mg:30,txt:'Started 30 mg daily'},{d:34,mg:60,txt:'Increased to 60 mg daily'}],current:true,freq:'Once daily'}],
+  prior:[{drug:'amitriptyline',when:'2024',maxmg:50,stop:'Dry mouth and morning grogginess; little benefit'}],
+  def:{seed:64202,skip:.15,fullDay:3,stopAfter:9,keep:[20,34],
+   curve:d=>d<20?6.4:lerp(6.4,5.6,(d-20)/30),attacks:null,
+   regions:()=>['foot-L','foot-R'],
+   qual:(d,r)=>['Burning','Numbness'].concat(r()<.5?['Pins and needles']:[]),
+   pattern:()=>'Worse at night',
+   sleep:()=>6, interf:(d,k)=>k==='sleep'?3.6:2.8,
+   mood:()=>({interest:0,down:1,nervous:0,worry:1}),
+   pgic:d=>d<20?null:'Minimally improved',
+   sidefx:d=>d<20?[]:d<40?[['Nausea',1]]:[],
+   notes:{20:'Started new nerve pain pill.'}
+  }},
+ {id:'raza',scenario:'Worsening symptoms',name:'Raza M.',age:41,sex:'Male',gender:'Man',preg:'Not applicable',
+  dx:'Lumbar radiculopathy (L5), left leg',dxKey:'rad',clinic:'Pain program (proposed partner site, mock)',visit:20,
+  intake:'DN4 at intake. MRI: L4–5 disc protrusion.',
+  meds:[{drug:'pregabalin',events:[{d:40,mg:150,txt:'Started 75 mg twice daily'},{d:70,mg:300,txt:'Increased to 150 mg twice daily'}],current:true,freq:'Twice daily'}],
+  prior:[],
+  def:{seed:41303,skip:.1,fullDay:6,keep:[40,70,86,88],
+   curve:d=>d<40?5.0:d<70?4.8:lerp(5.0,6.9,(d-70)/18),attacks:null,
+   regions:d=>['lowback','thigh-back-L','calf-L'].concat(d>=84?['foot-L']:[]),
+   qual:(d,r)=>['Shooting','Burning'].concat(d>=80&&r()<.7?['Pins and needles']:[]),
+   pattern:d=>d>=80?'Worse at night':'Mostly constant',
+   sleep:d=>d>=82?8:5,
+   interf:(d,k)=>{const b=d<70?2.8:lerp(2.8,4.2,(d-70)/18);return k==='sleep'&&d>=82?4.6:b;},
+   mood:d=>d>=80?({interest:2,down:2,nervous:2,worry:1}):({interest:1,down:1,nervous:1,worry:1}),
+   pgic:d=>d<40?null:d<75?'No change':'Minimally worse',
+   sidefx:d=>d<40?[]:d<70?[['Drowsiness',1]]:[['Drowsiness',2],['Weight gain',1],['Foggy thinking',1]],
+   notes:{40:'Started pregabalin.',86:'Pain now going into my foot. Not sleeping.'}
+  }}
+];
+PATIENTS.forEach(p=>{p.entries=buildPatient(p.def);});
+const byId=Object.fromEntries(PATIENTS.map(p=>[p.id,p]));
+const dDate=d=>addDays(TODAY,-(89-d));
+
+/* =========================================================
+   body map + face map
+   ========================================================= */
+const REGIONS=[
+ {id:'head',label:'Head',v:['front','back'],s:['circle',100,34,24]},
+ {id:'neck',label:'Neck',v:['front','back'],s:['rect',90,58,20,16,6]},
+ {id:'chest',label:'Chest',v:['front'],s:['rect',80,80,40,44,10]},
+ {id:'upperback',label:'Upper back',v:['back'],s:['rect',80,80,40,44,10]},
+ {id:'abdomen',label:'Abdomen',v:['front'],s:['rect',80,128,40,40,10]},
+ {id:'lowback',label:'Lower back',v:['back'],s:['rect',80,128,40,40,10]},
+ {id:'pelvis',label:'Pelvic region',v:['front'],s:['rect',80,172,40,30,10]},
+ {id:'buttocks',label:'Buttocks',v:['back'],s:['rect',80,172,40,30,10]},
+ {id:'shoulder',label:'Shoulder',v:['front','back'],sided:1,s:['ellipse',138,90,19,13]},
+ {id:'arm',label:'Arm',v:['front','back'],sided:1,s:['rect',146,106,18,108,9]},
+ {id:'hand',label:'Hand',v:['front','back'],sided:1,s:['ellipse',157,230,10,14]},
+ {id:'thigh-front',label:'Front of thigh',v:['front'],sided:1,s:['rect',102,206,24,76,12]},
+ {id:'thigh-back',label:'Back of thigh',v:['back'],sided:1,s:['rect',102,206,24,76,12]},
+ {id:'shin',label:'Shin',v:['front'],sided:1,s:['rect',104,290,20,90,10]},
+ {id:'calf',label:'Calf',v:['back'],sided:1,s:['rect',104,290,20,90,10]},
+ {id:'foot',label:'Foot',v:['front','back'],sided:1,s:['ellipse',114,394,14,9]}
+];
+const FACE=[{id:'V1',label:'forehead and eye (V1)',y:28,hh:44},{id:'V2',label:'cheek and upper lip (V2)',y:72,hh:42},{id:'V3',label:'jaw and lower lip (V3)',y:114,hh:50}];
+const regById=Object.fromEntries(REGIONS.map(r=>[r.id,r]));
+function regionLabel(k){
+  let m=k.match(/^face-(V\d)-(L|R)$/); if(m){const f=FACE.find(x=>x.id===m[1]);return (m[2]==='L'?'Left ':'Right ')+f.label;}
+  m=k.match(/^(.*)-(L|R)$/); if(m&&regById[m[1]]&&regById[m[1]].sided) return (m[2]==='L'?'Left ':'Right ')+regById[m[1]].label.toLowerCase();
+  return regById[k]?regById[k].label:k;}
+
+/* =========================================================
+   "why it's built this way" annotations (source = real feedback / evidence)
+   ========================================================= */
+const SRC={
+ ta:'TA prototype review (Nov 2026)',pi:'Dr. Mojgan Hodaie, neurosurgeon and former PI (pitch meeting and follow-up)',
+ lived:'Informal critiques from people with lived experience of pain',pts:'Informal conversations with patients in hospital',
+ fell:'Three neurosurgery fellows (informal consultation)',bhatia:'Dr. Anuj Bhatia / Manage My Pain lessons',
+ prof:'RWTH Aachen professor (GROW SBI, Nov 2026)',instr:'Course facilitators: reflection feedback (SPOR, Team Charter)',
+ prop:'Own proposal (V3, Oct 9): scope and safety-net wording',ev:'Evidence'
+};
+const ANN={
+ today:[
+  ['Visit-anchored, not daily-diary',"The default is a weekly check-in plus one before each visit, with an optional 30-second daily tap. In the Manage My Pain trial, use fell from 45% after one month to 28% at long-term follow-up (Bhatia 2021). Critiques from people with lived experience also stressed how much effort it takes to manage and report symptoms.",'bhatia'],
+  ['Not monitored in real time',"The proposal scoped out real-time triage, so every screen says this plainly and gives the urgent route.",'prop'],
+  ['Response since the medicine changed',"The 14-day chart marks medicine changes, because the job of this tool is to show whether a treatment trial is working.",'ta']],
+ where:[
+  ['Face zones added',"The primary mock case changed from sciatica to trigeminal neuralgia. The TA noted that neuropathic-drug evidence is weaker in radicular pain, and TN matches the PI's surgical cohort. The face map uses the V1/V2/V3 divisions.",'ta'],
+  ['List alternative',"Selected areas also appear as text chips, so the map is not the only way to read or remove a choice (WCAG 2.2).",'ev']],
+ strength:[
+  ['Validated 0–10 wording kept',"The NRS is free to use. Its now, average and worst items with a 24-hour recall match IMMPACT core outcomes.",'ev'],
+  ['Attacks per day',"Attack frequency is the outcome TN patients and surgeons talk in. It feeds the treatment-response view.",'pi']],
+ feel:[['Licence-pending wording',"These descriptors are placeholders. NPSI and DN4 are copyrighted, and permission is needed before using their exact items.",'ev']],
+ life:[['Free instrument',"Uses PROMIS-style interference wording on a 1–5 scale, replacing the licensed BPI wording from V1. PROMIS is free for most uses.",'ev']],
+ meds:[
+  ['Treatment-response layer',"The TA called this low-regret because it is useful under every version of the idea. It is Level 1 on the four-level spectrum.",'ta'],
+  ['Side effects that matter for safety',"The TA listed missing safety inputs: sedation, driving, falls. Near-falls and driving now have their own structured items.",'ta']],
+ mood:[
+  ['PHQ-2 + GAD-2, no self-harm item',"Because nobody watches answers in real time, the app does not ask the suicide item (PHQ-9 item 9). Crisis routes (9-8-8, 911) are always visible, and full screening stays in clinic.",'ev'],
+  ['Mood was on the TA safety list','"Mood and suicidality screening" was one of the safety inputs the TA said the check-in did not yet collect.','ta']],
+ change:[['PGIC anchors the 30% rule',"Farrar 2001 anchored the 2-point / 30% change to the 7-point Patient Global Impression of Change. Collecting the PGIC lets clinicians check that anchor for each patient.",'ev']],
+ review:[['Patient sees what is sent',"Transparency for the patient: the same data feeds the clinician summary.",'lived']],
+ medsTab:[
+  ['Prior trials and why they stopped',"This was first on the TA's list of missing safety inputs (current meds, prior trials, reasons for stopping). Clinicians need it before any options panel can mean anything.",'ta'],
+  ['Patient-entered, clinic-confirmed',"Medication lists from patients vary, which is the problem Dr. Hodaie raised. Entries are marked unconfirmed until the clinic reviews them.",'pi']],
+ log:[['Attack log with triggers',"TN attacks are brief and triggered (chewing, touch, wind). Triggers help separate classical TN from other facial pain, and support the pre-surgical conversation.",'pi']],
+ visit:[['Top-3 agenda',"PROs support care only when they are built into the consultation (Greenhalgh 2018). Patients set the agenda, and it becomes the first line of the clinician summary.",'ev'],
+  ['Preview what my team sees',"Lived-experience critiques asked to see what is sent to the care team. This screen shows it.",'lived']],
+ profile:[['Sex and gender asked separately',"For SGBA+ (CIHR) and the women's-health focus: TN is about 1.7 times more common in women (Katusic 1990). Pregnancy potential was on the TA's safety list.",'instr'],
+  ['Consent and who sees what',"Written to the PHIPA expectation that the clinic is the custodian. A privacy impact assessment is listed as a next step.",'ev']]
+};
+const CANN={
+ summary:[['Plain-language headline first',"Clinicians named data volume and workflow fit as barriers to using patient-generated data (Cohen 2016). The summary leads with one sentence.",'ev']],
+ response:[['Did this trial work?',"In painful diabetic neuropathy, three treatment pathways gave similar pain relief (OPTION-DM 2022). The demo shows how to follow a patient’s response over time. The demo requires both 30% and 2 points. Farrar 2001 reported those as approximate markers of meaningful change.",'ta']],
+ burden:[['Illustrative medication-burden score',"This worked example combines class weights, dose fractions and side effects. The WHO defined daily dose is a drug-utilization unit. The proposed TN-MBI capstone will define and validate its own scoring rule.",'pi']],
+ flags:[['Transparent rules, named reviewer',"PRO-TECT's core components are actionable items, alerts, and a named person responsible. Cohen 2016 found unclear review responsibility to be a barrier. Tier 3 is never raised automatically.",'ev']],
+ options:[['Level 2 only',"Clinician-facing guideline reminders with sources, generic names where needed, and no doses or brands. Its intended use and functions would need a regulatory assessment before any pilot. Levels 3–4 are parked as questions for the PI and a regulator.",'ta'],
+  ['Pharmacogenetics, made concrete',"HLA-B*15:02 status before carbamazepine is a pharmacogenetic safety input. It is the practical first step of the RWTH Aachen suggestion. Full PGx-guided dosing is parked.",'prof']],
+ settings:[['Clinician-configurable',"The Dynamic Sustainability Framework expects ongoing adaptation, so thresholds and instruments are settings, not hard-coded rules.",'ev']]
+};
+function whyBlock(list){
+  if(!S.why||!list||!list.length) return null;
+  return h('div',{class:'why-list'},list.map(([t,txt,src])=>h('div',{class:'why-item'},h('span',{},'💡'),h('div',{},h('b',{},t+'. '),txt),h('span',{class:'why-src'},'Source: '+(SRC[src]||src)))));
+}
+
+/* =========================================================
+   state + settings
+   ========================================================= */
+const S={mode:'patient',why:false,screen:'today',step:0,draft:null,sheet:null,clinId:'chris',range:90,
+ cfg:{bodymap:true,quality:true,interference:true,meds:true,mood:true,pgic:true,cadence:'Weekly + before each visit',daily:true},
+ rules:{rise:1.5,worst:9,sleep:7,respPct:30,respPts:2,trialWeeks:8,phq:3}};
+const ME=byId.chris;
+const visitNotes={top:['Dizziness since the dose went up','Is surgery an option for me?',''],qs:new Set(['Can we change the dose or the medicine?'])};
+const flareLog=[{date:addDays(TODAY,-1),sev:7,dur:'Seconds',trig:['Chewing'],help:'Stopped eating, waited'},{date:addDays(TODAY,-3),sev:8,dur:'Seconds',trig:['Cold wind','Washing face'],help:'Nothing helped'},{date:addDays(TODAY,-6),sev:6,dur:'Under 2 seconds',trig:['Talking'],help:''}];
+
+/* =========================================================
+   analysis
+   ========================================================= */
+function currentDose(m,atD){let mg=0;for(const ev of m.events){if(ev.d<=atD)mg=ev.mg;}return mg;}
+function trialStart(p){const m=p.meds.find(x=>x.current&&!x.prn);return m?m.events[0].d:null;}
+function analyze(p,N){
+  const E=p.entries; const win=(a,b)=>E.filter(e=>{const x=ago(e);return x>=a&&x<=b;});
+  const cur=win(0,N-1),prior=win(N,2*N-1),last7=win(0,6),prev7=win(7,13);
+  const m=(l,f)=>mean(l.map(f).filter(v=>v!=null));
+  const fulls=E.filter(e=>e.full);
+  const lastFull=fulls[fulls.length-1];
+  const ts=trialStart(p);
+  const base=ts!=null?m(E.filter(e=>e.d>=ts-14&&e.d<ts),e=>e.avg):null;
+  const now7=m(last7,e=>e.avg);
+  const chg=base>0&&now7!=null?(now7-base)/base*100:null;
+  const meets=chg!=null&&chg<=-S.rules.respPct&&(base-now7)>=S.rules.respPts;
+  const weeks=ts!=null?Math.floor((89-ts)/7):null;
+  const recentFx={};E.filter(e=>e.full&&ago(e)<=14).forEach(e=>e.sidefx.forEach(([n,s])=>{recentFx[n]=Math.max(recentFx[n]||0,s);}));
+  const interfMean=l=>m(l.filter(e=>e.full),e=>mean(Object.values(e.interf)));
+  const phq=screenScore(lastFull?.mood??{},['interest','down']);
+  const gad=screenScore(lastFull?.mood??{},['nervous','worry']);
+  const drivingReports=last7.map(e=>e.driving).filter(Boolean);
+  const unsafeDriving=drivingReports.includes('Yes');
+  const latest=E.length?Math.min(...E.map(ago)):99;
+  const seen=new Set(win(7,36).flatMap(e=>e.regions));
+  const newReg=[...new Set(last7.flatMap(e=>e.regions))].filter(r=>!seen.has(r));
+  let run=0,best=0;last7.forEach(e=>{if(e.sleep>=S.rules.sleep){run++;best=Math.max(best,run);}else run=0;});
+  const a7=m(last7,e=>e.avg),p7=m(prev7,e=>e.avg);
+  const maxWorst=Math.max(0,...last7.map(e=>e.worst).filter(v=>v!=null));
+  const safetyFx=Object.keys(recentFx).filter(k=>SAFETY_FX.includes(k)||recentFx[k]>=3);
+  const R={N,cur,prior,base,now7,chg,meets,weeks,ts,recentFx,phq,gad,lastFull,latest,newReg,
+    avg:m(cur,e=>e.avg),avgPrior:m(prior,e=>e.avg),worst:m(cur,e=>e.worst),
+    interf:interfMean(cur),interfPrior:interfMean(prior),
+    attacks:p.def.attacks?m(last7,e=>e.attacks):null,attacksBase:p.def.attacks&&ts!=null?m(E.filter(e=>e.d>=ts-14&&e.d<ts),e=>e.attacks):null,
+    adherence:cur.length/N,pgic:lastFull?lastFull.pgic:null};
+  R.flags=[
+   {id:'safety',tier:2,name:'Side effect that affects safety',hit:safetyFx.length>0,why:safetyFx.length?'Reported in the last 14 days: '+safetyFx.join(', ').toLowerCase()+'. Rule: any fall, near-fall, rash or vision change, or a severe side effect.':'No safety-relevant side effects in 14 days.'},
+   {id:'driving',tier:2,name:'Felt unsafe driving on current medicine',hit:unsafeDriving,why:unsafeDriving?'Reported in the last 7 days. The review window is illustrative.':drivingReports.length?'No unsafe driving reported in the last 7 days.':'No driving answers in the last 7 days.'},
+   {id:'mood',tier:2,name:'Positive mood screen',hit:phq!=null&&phq>=S.rules.phq,why:phq==null?'PHQ-2 was incomplete or skipped at the latest check-in.':'PHQ-2 '+phq+' of 6. GAD-2: '+(gad==null?'incomplete or skipped':gad+' of 6')+'. Rule: PHQ-2 of '+S.rules.phq+' or more. The patient was shown crisis resources on screen; follow the clinic mood protocol.'},
+   {id:'rise',tier:2,name:'Sustained rise in average pain',hit:a7!=null&&p7!=null&&a7-p7>=S.rules.rise,why:a7!=null&&p7!=null?'Last 7 days '+f1(a7)+' vs '+f1(p7)+' the week before ('+signed(a7-p7)+'). Rule: rise of '+S.rules.rise+' or more.':'Not enough entries.'},
+   {id:'worst',tier:2,name:'Very high worst pain',hit:maxWorst>=S.rules.worst,why:'Highest worst-pain rating in 7 days: '+maxWorst+'. Rule: '+S.rules.worst+' or higher.'},
+   {id:'noresp',tier:1,name:'Response threshold not met',hit:weeks!=null&&chg!=null&&weeks>=S.rules.trialWeeks&&!meets,why:weeks==null?'No current trial.':chg==null?'A nonzero baseline and recent pain ratings are needed to assess response.':weeks+' weeks on current treatment. Change from baseline '+pct(chg)+'. Demo response threshold: '+S.rules.respPct+'% and '+S.rules.respPts+' points after '+S.rules.trialWeeks+' weeks.'},
+   {id:'sleep',tier:1,name:'Pain keeps disrupting sleep',hit:best>=3,why:'Longest run of sleep disruption '+S.rules.sleep+'+ of 10: '+best+' entries. Rule: 3 in a row.'},
+   {id:'region',tier:1,name:'New area of pain',hit:newReg.length>0,why:newReg.length?'New in the last 7 days: '+newReg.map(regionLabel).join(', ').toLowerCase()+'.':'No new areas.'},
+   {id:'gap',tier:1,name:'No check-ins for 7 days or more',hit:latest>=7,why:'Last check-in '+(latest===0?'today':latest+' days ago')+'.'}
+  ];
+  R.tier=Math.max(0,...R.flags.filter(f=>f.hit).map(f=>f.tier));
+  /* burden index */
+  R.burden=p.meds.filter(x=>x.current).map(x=>{const D=DRUGS[x.drug];const mg=currentDose(x,89);const ratio=mg/D.ddd;return {name:D.name,cls:D.cls,w:D.w,mg,ddd:D.ddd,ratio,score:D.w*ratio*(x.prn?.5:1)};});
+  R.fxScore=Object.values(recentFx).reduce((s,v)=>s+(v>=2?.5:.2),0);
+  R.burdenTotal=R.burden.reduce((s,b)=>s+b.score,0)+R.fxScore;
+  const bPrev=p.meds.filter(x=>x.current).reduce((s,x)=>{const D=DRUGS[x.drug];return s+D.w*currentDose(x,60)/D.ddd*(x.prn?.5:1);},0);
+  R.burdenPrev=bPrev;
+  return R;
+}
+
+/* =========================================================
+   PATIENT APP
+   ========================================================= */
+function newDraft(){return{regions:new Set(),now:null,avg:null,worst:null,attacks:null,qualities:new Set(),pattern:'',interf:{},med:{},fx:new Map(),falls:'',driving:'',mood:{},pgic:'',note:''};}
+function steps(){const s=[];if(S.cfg.bodymap)s.push('where');s.push('strength');if(S.cfg.quality)s.push('feel');if(S.cfg.interference)s.push('life');if(S.cfg.meds)s.push('meds');if(S.cfg.mood)s.push('mood');if(S.cfg.pgic)s.push('change');s.push('review');return s;}
+const STEP_T={where:'Where is the pain?',strength:'How strong is it?',feel:'What does it feel like?',life:'How much did pain get in the way?',meds:'Your medicines this week',mood:'How you have been feeling',change:'Overall change',review:'Check and send'};
+
+function renderPatient(){
+  const root=$('#v-patient');root.replaceChildren();
+  const content=h('div',{class:'pcontent',id:'pc'});
+  const scr=S.screen;
+  const titles={today:'Today',checkin:'Weekly check-in',done:'Sent',meds:'My medicines',log:'Attacks and flares',visit:'My next visit',profile:'Privacy and profile'};
+  const phone=h('div',{class:'phone'},h('div',{class:'screen'},
+    h('div',{class:'notch'}),
+    h('div',{class:'statusbar'},h('span',{},'9:41'),h('span',{},'●●● 5G 🔋')),
+    h('div',{class:'appbar'},
+      h('div',{},h('div',{class:'xs faint',text:'TRACE-NeP'}),h('div',{class:'t',text:titles[scr]})),
+      h('button',{class:'avatar',type:'button','aria-label':'Privacy and profile',onclick:()=>go('profile')},'CK')),
+    content,
+    S.screen==='checkin'?null:tabbar(),
+    S.sheet?S.sheet():null));
+  ({today:pToday,checkin:pFlow,done:pDone,meds:pMeds,log:pLog,visit:pVisit,profile:pProfile})[scr](content);
+  const annKey=scr==='checkin'?steps()[S.step]:scr==='meds'?'medsTab':scr==='done'?'review':scr;
+  root.append(h('div',{class:'ptwrap'},phone,sidePanel(annKey)));
+}
+function go(s){S.screen=s;S.sheet=null;renderPatient();const pc=$('#pc');if(pc)pc.scrollTop=0;}
+function tabbar(){
+  const t=(id,lbl,ic)=>h('button',{type:'button','aria-current':S.screen===id?'page':null,onclick:()=>go(id)},icon(ic,20),lbl);
+  return h('nav',{class:'tabbar','aria-label':'App sections'},t('today','Today','home'),t('meds','Medicines','pill'),
+    h('button',{type:'button','aria-label':'Start check-in',onclick:startCheckin},h('span',{class:'fab'},icon('plus',24)),'Check-in'),
+    t('log','Attacks','bolt'),t('visit','Visit','cal'));
+}
+function startCheckin(){S.draft=newDraft();S.step=0;S.screen='checkin';renderPatient();}
+function safetyNet(compact){
+  return h('div',{class:'notice warn'},icon('alert'),h('div',{},
+    h('b',{},'This app is not watched in real time. '),
+    compact?'Call or text 9-8-8 for suicide crisis support. Call 911 for immediate danger.':'The demo shows a proposed review workflow. For suicide crisis support, call or text 9-8-8. If your safety is at immediate risk, call 911.'));
+}
+function sparkline(p,w,hh){
+  const pts=p.entries.filter(e=>ago(e)<=13);
+  const X=e=>8+(1-ago(e)/13)*(w-16),Y=v=>hh-8-v/10*(hh-16);
+  const s=svg('svg',{viewBox:'0 0 '+w+' '+hh,style:'width:100%;height:auto;display:block',role:'img','aria-label':'Average pain over 14 days'});
+  [0,5,10].forEach(v=>s.append(svg('line',{x1:8,x2:w-8,y1:Y(v),y2:Y(v),stroke:'var(--line)'})));
+  p.meds.forEach(m=>m.events.forEach(ev=>{const a=89-ev.d;if(a<=13&&!m.prn){const x=8+(1-a/13)*(w-16);s.append(svg('line',{x1:x,x2:x,y1:6,y2:hh-6,stroke:'var(--why)','stroke-dasharray':'3 3'}),svg('text',{x:x+4,y:14,'font-size':10,fill:'var(--why)'},'Dose ↑'));}}));
+  s.append(svg('path',{d:pts.map((e,i)=>(i?'L':'M')+X(e).toFixed(1)+' '+Y(e.avg).toFixed(1)).join(' '),fill:'none',stroke:'var(--accent)','stroke-width':2.5,'stroke-linejoin':'round'}));
+  const l=pts[pts.length-1];if(l)s.append(svg('circle',{cx:X(l),cy:Y(l.avg),r:4,fill:'var(--accent)'}));
+  return s;
+}
+function pToday(c){
+  const R=analyze(ME,14);const last=ME.entries[ME.entries.length-1];
+  c.append(
+   h('div',{class:'hero stack',style:'gap:8px'},
+     h('div',{class:'xs muted',text:fmt(TODAY,true)}),
+     h('h1',{style:'font-size:1.25rem',text:'Hi Chris. Your weekly check-in is ready.'}),
+     h('p',{class:'small muted',text:'About 3 minutes. Your team asks for one each week and one in the 2 days before a visit.'}),
+     h('button',{class:'btn',style:'background:#fff;color:var(--navy);border-color:#fff',type:'button',onclick:startCheckin},'Start check-in')),
+   S.cfg.daily?h('div',{class:'pcard stack',style:'gap:8px'},
+     h('div',{class:'row between'},h('h2',{text:'Quick tap: pain right now'}),h('span',{class:'pill neutral',text:'Optional · 10 sec'})),
+     quickTap()):null,
+   h('div',{class:'pcard stack',style:'gap:8px'},
+     h('div',{class:'row between'},h('h2',{text:'Your last 2 weeks'}),h('span',{class:'xs faint',text:'Average pain, 0–10'})),
+     sparkline(ME,330,100),
+     h('p',{class:'small muted',text:'Since the dose change on '+fmt(dDate(77))+', your average is '+f1(R.now7)+' (it was '+f1(R.base)+' before treatment).'})),
+   h('div',{class:'pcard row',style:'gap:12px;align-items:flex-start'},
+     h('div',{class:'ico',style:'background:var(--accent-wash);color:var(--accent)'},icon('cal')),
+     h('div',{class:'grow'},h('b',{},'Next visit: '+fmt(addDays(TODAY,ME.visit),true)),h('p',{class:'small muted',text:'Pain program, in person. 2 of 3 topics added.'})),
+     h('button',{class:'btn sm',type:'button',onclick:()=>go('visit')},'Prepare')),
+   h('div',{class:'pcard row',style:'gap:12px;align-items:flex-start'},
+     h('div',{class:'ico',style:'background:var(--warn-wash);color:var(--warn)'},icon('bolt')),
+     h('div',{class:'grow'},h('b',{},'Had an attack?'),h('p',{class:'small muted',text:'Log it in a few taps. Last logged: '+fmt(flareLog[0].date)+'.'})),
+     h('button',{class:'btn sm',type:'button',onclick:()=>go('log')},'Log')),
+   safetyNet(false),
+   h('p',{class:'xs faint',text:'Last check-in '+fmt(last.date,true)+'. You have checked in on '+Math.round(R.adherence*100)+'% of days in the last 2 weeks.'}));
+}
+let quickVal=null;
+function quickTap(){
+  const wrap=h('div',{class:'stack',style:'gap:6px'});
+  const draw=()=>{wrap.replaceChildren(nrsRow(quickVal,v=>{quickVal=v;draw();}),
+    quickVal==null?h('p',{class:'xs faint',text:'Tap a number. 0 is no pain, 10 is the worst pain you can imagine.'}):h('div',{class:'row between'},h('span',{class:'small',text:'Pain now '+quickVal+' ('+sev(quickVal).toLowerCase()+')'}),h('span',{class:'pill ok'},icon('check',14),'Recorded in this demo')));};
+  draw();return wrap;
+}
+function nrsRow(val,set,label){
+  return h('div',{},h('div',{class:'nrs',role:'group','aria-label':label||'0 to 10'},[...Array(11).keys()].map(i=>h('button',{type:'button','aria-pressed':val===i?'true':'false','aria-label':i+' of 10',onclick:()=>set(i)},String(i)))),
+    h('div',{class:'nrs-ends'},h('span',{},'No pain'),h('span',{},'Worst imaginable')));
+}
+function pFlow(c){
+  const st=steps();if(S.step>=st.length)S.step=st.length-1;const key=st[S.step],D=S.draft;
+  c.append(h('div',{class:'stack',style:'gap:8px'},
+    h('div',{class:'progress','aria-hidden':'true'},st.map((x,i)=>h('i',{class:i<=S.step?'on':''}))),
+    h('div',{class:'row between'},h('span',{class:'label',text:'Step '+(S.step+1)+' of '+st.length}),h('button',{class:'btn ghost sm',type:'button',onclick:()=>go('today')},'Exit check-in')),
+    h('h1',{style:'font-size:1.2rem',text:STEP_T[key]})));
+  const body=h('div',{class:'pcard stack'});c.append(body);
+  ({where:sWhere,strength:sStrength,feel:sFeel,life:sLife,meds:sMeds,mood:sMood,change:sChange,review:sReview})[key](body,D);
+  const last=S.step===st.length-1;
+  c.append(h('div',{class:'row between'},
+    h('button',{class:'btn',type:'button',disabled:S.step===0,onclick:()=>{S.step--;renderPatient();}},'Back'),
+    last?h('button',{class:'btn primary',type:'button',id:'send',disabled:!!draftIssue(D),onclick:submit},'Submit demo check-in'):h('button',{class:'btn primary',type:'button',id:'next',onclick:()=>{S.step++;renderPatient();$('#pc').scrollTop=0;}},'Next')));
+}
+function regionShape(r,mirror,key,D,keep){
+  const s=r.s,fx=x=>mirror?200-x:x;let n;
+  if(s[0]==='circle')n=svg('circle',{cx:fx(s[1]),cy:s[2],r:s[3]});
+  else if(s[0]==='ellipse')n=svg('ellipse',{cx:fx(s[1]),cy:s[2],rx:s[3],ry:s[4]});
+  else n=svg('rect',{x:mirror?200-s[1]-s[3]:s[1],y:s[2],width:s[3],height:s[4],rx:s[5]});
+  return regionize(n,key,D);
+}
+function regionize(n,key,D){
+  const on=D.regions.has(key);n.setAttribute('data-region',key);n.setAttribute('class',on?'on':'');n.setAttribute('role','button');n.setAttribute('tabindex','0');
+  n.setAttribute('aria-pressed',on?'true':'false');n.setAttribute('aria-label',regionLabel(key));
+  const t=()=>{D.regions.has(key)?D.regions.delete(key):D.regions.add(key);renderPatient();const a=document.querySelector('[data-region="'+key+'"]');if(a)a.focus({preventScroll:true});};
+  n.addEventListener('click',t);n.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t();}});return n;
+}
+S.mapView='face';
+function sWhere(b,D){
+  const v=S.mapView;let map;
+  if(v==='face'){
+    const g=svg('g',{});
+    const clip=svg('clipPath',{id:'faceclip'},svg('ellipse',{cx:100,cy:100,rx:70,ry:88}));
+    FACE.forEach(f=>['R','L'].forEach(side=>{
+      const r=svg('rect',{x:side==='R'?30:100,y:f.y-16,width:70,height:f.hh,'clip-path':'url(#faceclip)'});g.append(regionize(r,'face-'+f.id+'-'+side,D));}));
+    map=svg('svg',{viewBox:'0 0 200 200',role:'group','aria-label':'Face map. Your right is on the left side of the picture.'},svg('defs',{},clip),g,
+      svg('ellipse',{cx:100,cy:100,rx:70,ry:88,fill:'none',stroke:'#8EA3B2','stroke-width':2,'pointer-events':'none'}),
+      svg('line',{x1:100,x2:100,y1:12,y2:188,stroke:'#fff','stroke-width':2,'pointer-events':'none'}),
+      svg('text',{x:4,y:12,'font-size':10,fill:'var(--ink-3)'},'Your right'),svg('text',{x:196,y:12,'font-size':10,'text-anchor':'end',fill:'var(--ink-3)'},'Your left'));
+  }else{
+    const g=svg('g',{});
+    REGIONS.forEach(r=>{if(!r.v.includes(v))return;if(r.sided)['L','R'].forEach(sd=>g.append(regionShape(r,(sd==='L')===(v==='back'),r.id+'-'+sd,D)));else g.append(regionShape(r,false,r.id,D));});
+    map=svg('svg',{viewBox:'0 0 200 412',role:'group','aria-label':(v==='front'?'Front':'Back')+' of body'},
+      svg('text',{x:2,y:12,'font-size':11,fill:'var(--ink-3)'},v==='back'?'Your left':'Your right'),svg('text',{x:198,y:12,'font-size':11,'text-anchor':'end',fill:'var(--ink-3)'},v==='back'?'Your right':'Your left'),g);
+  }
+  const keys=[...D.regions];
+  b.append(h('p',{class:'small muted',text:'Tap every area that hurts, tingles or feels numb. Left and right are your own.'}),
+    h('div',{class:'row',style:'justify-content:center'},h('div',{class:'seg',role:'group','aria-label':'Map view'},[['face','Face'],['front','Body front'],['back','Body back']].map(([k,l])=>h('button',{type:'button','aria-pressed':v===k?'true':'false',onclick:()=>{S.mapView=k;renderPatient();}},l)))),
+    h('div',{class:'mapbox'},map),
+    h('div',{},h('p',{class:'label',text:'Selected ('+keys.length+')'}),keys.length?h('div',{class:'chips',style:'margin-top:4px'},keys.map(k=>h('button',{class:'chip',type:'button','aria-pressed':'true',onclick:()=>{D.regions.delete(k);renderPatient();}},regionLabel(k)+' ×'))):h('p',{class:'xs faint',text:'Nothing selected yet.'})));
+}
+function sStrength(b,D){
+  const q=(lbl,k)=>h('div',{class:'qblock'},h('div',{class:'row between'},h('span',{class:'qtext',text:lbl}),D[k]!=null?h('span',{class:'pill accent',text:D[k]+' · '+sev(D[k])}):null),nrsRow(D[k],v=>{D[k]=v;renderPatient();},lbl));
+  b.append(q('Pain right now','now'),q('Average pain in the past 24 hours','avg'),q('Worst pain in the past 24 hours','worst'),
+   h('div',{class:'qblock'},h('span',{class:'qtext',text:'Attacks in the past 24 hours'}),h('p',{class:'xs faint',text:'Count each sudden attack, even very short ones.'}),
+    h('div',{class:'stepper'},h('button',{type:'button','aria-label':'Fewer',onclick:()=>{D.attacks=Math.max(0,(D.attacks??0)-1);renderPatient();}},'−'),h('output',{text:D.attacks==null?'—':String(D.attacks)}),h('button',{type:'button','aria-label':'More',onclick:()=>{D.attacks=(D.attacks??0)+1;renderPatient();}},'+'))));
+}
+function sFeel(b,D){
+  b.append(h('p',{class:'small muted',text:'Pick every word that fits how it feels this week.'}),
+   h('div',{class:'chips'},QUALITIES.map(q=>h('button',{class:'chip',type:'button','aria-pressed':D.qualities.has(q)?'true':'false',onclick:()=>{D.qualities.has(q)?D.qualities.delete(q):D.qualities.add(q);renderPatient();}},q))),
+   h('p',{class:'label',style:'margin-top:4px',text:'Most of the time the pain'}),
+   h('div',{class:'chips'},PATTERNS.map(p=>h('button',{class:'chip',type:'button','aria-pressed':D.pattern===p?'true':'false',onclick:()=>{D.pattern=D.pattern===p?'':p;renderPatient();}},p))),
+   h('p',{class:'xs faint',text:'Placeholder wording. Licensed symptom items (NPSI) would be used only with permission.'}));
+}
+function likert(val,opts,set,four){return h('div',{class:'likert'+(four?' four':'')},opts.map((o,i)=>h('button',{type:'button','aria-pressed':val===i?'true':'false',onclick:()=>set(i)},o)));}
+function sLife(b,D){
+  b.append(h('p',{class:'small muted',text:'In the past 7 days, how much did pain interfere with…'}),
+   ...INTERF.map(([k,l])=>h('div',{class:'qblock'},h('span',{class:'qtext',text:l}),likert(D.interf[k],LIK5,i=>{D.interf[k]=i;renderPatient();}))),
+   h('p',{class:'xs faint',text:'PROMIS-style wording (free to use). Final items to be confirmed with clinical advisors.'}));
+}
+function sMeds(b,D){
+  const cur=ME.meds.filter(m=>m.current);
+  b.append(h('p',{class:'small muted',text:'This helps your team see whether a medicine is working and what it costs you.'}),
+   ...cur.map(m=>{const Dr=DRUGS[m.drug];const k=m.drug;return h('div',{class:'qblock'},
+     h('div',{class:'row between'},h('span',{class:'qtext',text:Dr.name+' · '+currentDose(m,89)+' mg/day'}),h('span',{class:'xs faint',text:m.freq})),
+     h('div',{class:'seg',role:'group','aria-label':'How you took '+Dr.name},(m.prn?['Used as needed','Did not need it']:['As prescribed','Missed some','Stopped']).map(o=>h('button',{type:'button','aria-pressed':D.med[k]===o?'true':'false',onclick:()=>{D.med[k]=o;renderPatient();}},o))));}),
+   h('div',{class:'qblock'},h('span',{class:'qtext',text:'Side effects this week'}),
+     h('div',{class:'chips'},SIDEFX.map(x=>h('button',{class:'chip',type:'button','aria-pressed':D.fx.has(x)?'true':'false',onclick:()=>{D.fx.has(x)?D.fx.delete(x):D.fx.set(x,1);renderPatient();}},x))),
+     ...[...D.fx.keys()].map(x=>h('div',{class:'row between'},h('span',{class:'small',text:x}),h('div',{class:'seg'},['Mild','Moderate','Severe'].map((o,i)=>h('button',{type:'button','aria-pressed':D.fx.get(x)===i+1?'true':'false',onclick:()=>{D.fx.set(x,i+1);renderPatient();}},o)))))),
+   h('div',{class:'qblock'},h('span',{class:'qtext',text:'Any falls or near-falls this week?'}),h('div',{class:'seg'},['No','Near-fall','Fall'].map(o=>h('button',{type:'button','aria-pressed':D.falls===o?'true':'false',onclick:()=>{D.falls=o;renderPatient();}},o)))),
+   h('div',{class:'qblock'},h('span',{class:'qtext',text:'Did your medicines make it unsafe to drive?'}),h('div',{class:'seg'},['No','Yes','I do not drive'].map(o=>h('button',{type:'button','aria-pressed':D.driving===o?'true':'false',onclick:()=>{D.driving=o;renderPatient();}},o)))),
+   h('div',{class:'notice'},icon('info'),h('span',{},'Do not change or stop a medicine because of this app. Talk to your team or pharmacist first.')));
+}
+function sMood(b,D){
+  const item=(k,l)=>h('div',{class:'qblock'},h('span',{class:'qtext',text:l}),likert(D.mood[k],FREQ4,i=>{D.mood[k]=i;renderPatient();},true));
+  const phq=screenScore(D.mood,['interest','down']);
+  b.append(h('p',{class:'small muted',text:'Over the last 2 weeks, how often have you been bothered by…'}),
+   ...PHQ.map(([k,l])=>item(k,l)),...GAD.map(([k,l])=>item(k,l)),
+   phq!=null&&phq>=S.rules.phq?h('div',{class:'notice'},icon('heart'),h('span',{},'This sample response meets the demo’s low-mood flag. A pilot would need a clinic follow-up protocol.')):null,
+   h('div',{class:'notice crit'},icon('phone'),h('div',{},h('b',{},'If you are thinking about suicide or self-harm, '),'call or text 9-8-8 any time. If your safety is at immediate risk, call 911. This demo is not monitored.')),
+   h('p',{class:'xs faint',text:'PHQ-2 and GAD-2 (free to use).'}));
+}
+function sChange(b,D){
+  b.append(h('p',{class:'small muted',text:'Since you started your current pain treatment, how would you describe the change in your pain overall?'}),
+   h('div',{class:'radiolist'},PGIC.map(o=>h('button',{type:'button','aria-pressed':D.pgic===o?'true':'false',onclick:()=>{D.pgic=o;renderPatient();}},o))),
+   h('div',{class:'field'},h('label',{for:'note'},'Anything your team should know? (optional)'),h('textarea',{class:'input',id:'note',maxlength:300,placeholder:'For example, a missed dose or what set off an attack.',oninput:e=>{D.note=e.target.value;}},D.note)));
+}
+function sReview(b,D){
+  const fmtN=v=>v==null?'Not answered':v;
+  const answered=(items,values,choices)=>items.filter(([key])=>values[key]!=null)
+    .map(([key,label])=>label+': '+choices[values[key]]).join(' · ')||'Not answered';
+  const rows=[['Where',D.regions.size?[...D.regions].map(regionLabel).join(', '):'No areas selected'],
+    ['Pain','Now '+fmtN(D.now)+', average '+fmtN(D.avg)+', worst '+fmtN(D.worst)+' · attacks: '+fmtN(D.attacks)],
+    ['Feels like',D.qualities.size?[...D.qualities].join(', '):'Nothing selected'],
+    ['Interference',answered(INTERF,D.interf,LIK5)],
+    ['Medicines',Object.keys(D.med).length?Object.entries(D.med).map(([k,v])=>DRUGS[k].name+': '+v.toLowerCase()).join('; '):'Not answered'],
+    ['Side effects',D.fx.size?[...D.fx].map(([k,v])=>k+' ('+['mild','moderate','severe'][v-1]+')').join(', '):'None reported'],
+    ['Falls / driving',(D.falls||'Not answered')+' · '+(D.driving||'Not answered')],
+    ['Mood and anxiety',answered([...PHQ,...GAD],D.mood,FREQ4)],
+    ['Overall change',D.pgic||'Not answered']];
+  if(D.note)rows.push(['Note',D.note]);
+  b.append(h('p',{class:'small muted',text:'Review your demo responses. You can see the simulated care-team summary after submitting.'}),
+   draftIssue(D)?h('p',{class:'small muted',text:draftIssue(D)}):null,
+   h('dl',{class:'kv'},rows.map(([k,v])=>[h('dt',{text:k}),h('dd',{text:v})])),safetyNet(true));
+}
+function draftIssue(draft){
+  if(draft.avg==null)return 'Enter average pain on the Pain strength step to submit.';
+  if(draft.worst!=null&&draft.worst<draft.avg)return 'Check the Pain strength step. Worst pain should be at least as high as average pain.';
+  return '';
+}
+function submit(){
+  const D=S.draft;
+  if(draftIssue(D))return;
+  const sideEffects=new Map(D.fx);
+  const fallEffect={'Near-fall':['Unsteady or near-fall',2],Fall:['Fall',3]}[D.falls];
+  if(fallEffect){
+    const [name,severity]=fallEffect;
+    sideEffects.set(name,Math.max(severity,sideEffects.get(name)||0));
+  }
+  const e={date:TODAY,d:89,avg:D.avg,worst:D.worst,now:D.now,regions:[...D.regions],
+    qualities:[...D.qualities],pattern:D.pattern,attacks:D.attacks,note:D.note.trim(),full:true,fresh:true,
+    interf:Object.fromEntries(Object.entries(D.interf).map(([key,value])=>[key,value+1])),
+    mood:{...D.mood},pgic:D.pgic||null,sidefx:[...sideEffects],medUse:{...D.med},falls:D.falls||null,driving:D.driving||null};
+  ME.entries=ME.entries.filter(x=>!(ago(x)===0));ME.entries.push(e);go('done');
+}
+function pDone(c){
+  c.append(h('div',{class:'pcard stack',style:'text-align:center;align-items:center'},
+    h('div',{class:'ico',style:'width:56px;height:56px;border-radius:50%;background:var(--ok-wash);color:var(--ok)'},icon('check',28)),
+    h('h1',{style:'font-size:1.2rem',text:'Demo check-in recorded.'}),
+    h('p',{class:'muted small',text:'Your entries update the fictional care-team view for this browser session.'})),
+   safetyNet(false),
+   h('button',{class:'btn primary block',type:'button',onclick:()=>{S.clinId='chris';setMode('clin');}},'See what my care team sees'),
+   h('button',{class:'btn block',type:'button',onclick:()=>go('today')},'Back to Today'));
+}
+function pMeds(c){
+  const cur=ME.meds.filter(m=>m.current);
+  c.append(h('div',{class:'row between'},h('h2',{text:'Taking now'}),h('button',{class:'btn sm primary',type:'button',onclick:()=>{S.sheet=medSheet;renderPatient();}},'+ Log a change')),
+   ...cur.map(m=>{const D=DRUGS[m.drug];const last=m.events[m.events.length-1];return h('div',{class:'medcard'},
+     h('div',{class:'row between'},h('span',{class:'nm',text:D.name}),h('span',{class:'pill neutral',text:D.cls})),
+     h('div',{class:'small',text:(m.prn?'As needed':currentDose(m,89)+' mg a day · '+m.freq)}),
+     m.prn?null:h('div',{class:'xs faint',text:'Started '+fmt(dDate(m.events[0].d))+' · last change '+fmt(dDate(last.d))+': '+last.txt.toLowerCase()}),
+     h('div',{class:'row',style:'gap:6px'},h('span',{class:'pill warn',text:'Patient-entered'}),h('span',{class:'xs faint',text:'Clinic confirms at your visit'})));}),
+   h('h2',{style:'margin-top:6px',text:'Tried before'}),
+   ...ME.prior.map(p=>h('div',{class:'medcard'},h('div',{class:'row between'},h('span',{class:'nm',text:DRUGS[p.drug].name}),h('span',{class:'xs faint',text:p.when})),
+     h('div',{class:'small',text:'Highest dose '+p.maxmg+' mg a day'}),h('div',{class:'small'},h('b',{},'Why stopped: '),p.stop))),
+   h('div',{class:'notice'},icon('info'),h('span',{},'Bring all your pill bottles to your visit, including vitamins and anything you buy without a prescription.')));
+}
+function medSheet(){
+  const close=()=>{S.sheet=null;renderPatient();};
+  return h('div',{class:'sheet',onclick:e=>{if(e.target.classList.contains('sheet'))close();}},h('div',{class:'sheet-in'},
+    h('div',{class:'row between'},h('h2',{text:'Log a medicine change'}),h('button',{class:'btn ghost sm',type:'button',onclick:close},'Close')),
+    h('div',{class:'field'},h('label',{for:'mname'},'Medicine'),h('select',{class:'input',id:'mname'},Object.values(DRUGS).map(d=>h('option',{},d.name)),h('option',{},'Other (type it)'))),
+    h('div',{class:'field'},h('label',{},'What changed?'),h('div',{class:'chips'},['Started','Dose went up','Dose went down','Stopped'].map((o,i)=>h('button',{class:'chip',type:'button','aria-pressed':i===1?'true':'false',onclick:e=>{e.currentTarget.parentNode.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));e.currentTarget.setAttribute('aria-pressed','true');}},o)))),
+    h('div',{class:'field'},h('label',{for:'mdose'},'New dose (as on the label)'),h('input',{class:'input',id:'mdose',placeholder:'e.g. 300 mg twice a day'})),
+    h('div',{class:'field'},h('label',{},'Why? (pick any)'),h('div',{class:'chips'},['My doctor changed it','Side effects','Not working','Cost or supply','Other'].map(o=>h('button',{class:'chip',type:'button','aria-pressed':'false',onclick:e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');}},o)))),
+    h('button',{class:'btn primary block',type:'button',onclick:close},'Save change'),
+    h('p',{class:'xs faint',text:'Prototype: this form is not saved.'})));
+}
+function pLog(c){
+  const L={sev:6,dur:'Seconds',trig:new Set()};
+  const form=h('div',{class:'pcard stack'});
+  const draw=()=>{form.replaceChildren(h('h2',{text:'Log an attack'}),
+    h('div',{class:'qblock'},h('span',{class:'qtext',text:'How bad was it?'}),nrsRow(L.sev,v=>{L.sev=v;draw();})),
+    h('div',{class:'qblock'},h('span',{class:'qtext',text:'How long did it last?'}),h('div',{class:'seg'},['Under 2 seconds','Seconds','Minutes','Longer'].map(o=>h('button',{type:'button','aria-pressed':L.dur===o?'true':'false',onclick:()=>{L.dur=o;draw();}},o)))),
+    h('div',{class:'qblock'},h('span',{class:'qtext',text:'What set it off?'}),h('div',{class:'chips'},TRIGGERS.map(t=>h('button',{class:'chip',type:'button','aria-pressed':L.trig.has(t)?'true':'false',onclick:()=>{L.trig.has(t)?L.trig.delete(t):L.trig.add(t);draw();}},t)))),
+    h('button',{class:'btn primary block',type:'button',onclick:()=>{flareLog.unshift({date:TODAY,sev:L.sev,dur:L.dur,trig:[...L.trig],help:''});renderPatient();}},'Save attack'));};
+  draw();
+  c.append(form,h('h2',{text:'Recent attacks'}),h('div',{class:'pcard'},flareLog.slice(0,6).map(f=>h('div',{class:'listrow'},
+    h('div',{class:'ico',style:'background:var(--warn-wash);color:var(--warn)'},icon('bolt',16)),
+    h('div',{class:'grow'},h('div',{class:'row between'},h('b',{class:'small',text:fmt(f.date,true)}),h('span',{class:'pill neutral',text:f.sev+' / 10'})),
+      h('div',{class:'xs faint',text:f.dur+(f.trig.length?' · '+f.trig.join(', '):'')+(f.help?' · '+f.help:'')}))))));
+}
+function pVisit(c){
+  const list=h('div',{class:'stack',style:'gap:6px'});
+  visitNotes.top.forEach((t,i)=>list.append(h('div',{class:'row',style:'gap:8px;flex-wrap:nowrap'},h('span',{class:'pill accent',text:String(i+1)}),h('input',{class:'input',value:t,placeholder:'Add something to discuss',oninput:e=>{visitNotes.top[i]=e.target.value;}}))));
+  const QS=['Can we change the dose or the medicine?','Are my side effects normal?','What are my other options?','Can I drive on this medicine?'];
+  c.append(h('div',{class:'hero'},h('div',{class:'xs muted',text:'Next visit'}),h('h2',{style:'font-size:1.15rem;margin-top:2px',text:fmt(addDays(TODAY,ME.visit),true)+' · Pain program'}),h('p',{class:'small muted',text:'Your team will see a summary of your check-ins before this visit.'})),
+   h('div',{class:'pcard stack'},h('h2',{text:'My top 3 for this visit'}),list,h('p',{class:'xs faint',text:'Your list becomes the first line of the summary your team reads.'})),
+   h('div',{class:'pcard stack'},h('h2',{text:'Questions I want to ask'}),h('div',{class:'chips'},QS.map(q=>h('button',{class:'chip',type:'button','aria-pressed':visitNotes.qs.has(q)?'true':'false',onclick:()=>{visitNotes.qs.has(q)?visitNotes.qs.delete(q):visitNotes.qs.add(q);renderPatient();}},q)))),
+   h('button',{class:'btn primary block',type:'button',onclick:()=>{S.clinId='chris';setMode('clin');}},'Preview what my team will see'));
+}
+function pProfile(c){
+  const row=(ic,t,d)=>h('div',{class:'listrow'},h('div',{class:'ico',style:'background:var(--accent-wash);color:var(--accent)'},icon(ic,16)),h('div',{class:'grow'},h('b',{class:'small',text:t}),h('div',{class:'xs faint',text:d})));
+  c.append(h('div',{class:'pcard'},
+    row('user','About me','Chris K. · 58 · Sex at birth: female · Gender: woman (asked separately)'),
+    row('heart','Pregnancy potential',ME.preg+' (affects which medicines are safe)'),
+    row('shield','Who sees my answers','My pain program care team only. Reviewed Mondays and before visits.'),
+    row('lock','My consent','I agreed on '+fmt(addDays(TODAY,-95))+'. I can stop at any time without it affecting my care.'),
+    row('chart','Download my data','Get a copy of everything I have entered.')),
+   h('div',{class:'pcard stack',style:'gap:4px'},h('h2',{text:'Settings'}),
+    h('div',{class:'cfgrow'},h('span',{},'Larger text'),h('input',{type:'checkbox','aria-label':'Larger text'})),
+    h('div',{class:'cfgrow'},h('span',{},'Check-in reminders'),h('span',{class:'small muted',text:S.cfg.cadence})),
+    h('div',{class:'cfgrow'},h('span',{},'Language'),h('span',{class:'small muted',text:'English (more planned)'}))),
+   safetyNet(false));
+}
+function sidePanel(key){
+  const steplist=S.screen==='checkin'?steps():null;
+  const desc={today:'Home screen. Shows what is due, the 14-day trend with medicine changes marked, the next visit, and the safety net.',where:'Body and face map. Trigeminal zones (V1–V3) were added for the TN case.',strength:'0–10 pain intensity (now, average, worst) and attack count.',feel:'Symptom descriptors and pattern.',life:'Interference with daily life, past 7 days.',meds:'New in V2: adherence, side effects, falls and driving for each current medicine.',mood:'New in V2: PHQ-2 and GAD-2 with an always-visible crisis route.',change:'New in V2: Patient Global Impression of Change, plus a free-text note.',review:'The patient sees exactly what is sent.',medsTab:'New in V2: current medicines, dose history, and prior trials with reasons stopped.',log:'New in V2: quick attack log with triggers.',visit:'New in V2: visit agenda that feeds the clinician headline.',profile:'Consent, data access, sex and gender, pregnancy potential.'};
+  return h('div',{class:'sidepanel'},
+    h('div',{class:'card stack'},
+      h('div',{class:'row between'},h('span',{class:'label',text:'Patient app · mock patient'}),h('span',{class:'pill accent',text:'Chris K., 58 · trigeminal neuralgia'})),
+      h('h2',{text:desc[key]||''}),
+      steplist?h('p',{class:'small muted',text:'Steps the clinician has turned on: '+steplist.map(s=>STEP_T[s].replace('?','')).join(' → ')}):null,
+      S.why?whyBlock(ANN[key]):h('p',{class:'small faint',text:'Turn on "Show why it\'s built this way" (top right) to see the feedback or evidence behind this screen.'})),
+    h('div',{class:'card stack',style:'gap:6px'},
+      h('span',{class:'label',text:'Walk-through order for the demo'}),
+      h('ol',{class:'small',style:'margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px'},
+        h('li',{},'Today: weekly cadence, medicine-change marker, safety net'),
+        h('li',{},'Check-in: face map → pain → medicines and side effects → mood → PGIC → send'),
+        h('li',{},'"See what my care team sees" → clinician summary for Chris'),
+        h('li',{},'Treatment response, burden index, flags, Level 2 options panel'),
+        h('li',{},'Switch patient to Raza (radiculopathy) to show how the options panel changes'),
+        h('li',{},'Design trail: V1 → V2 decision log and the four-level spectrum'))));
+}
+
+/* =========================================================
+   CLINICIAN
+   ========================================================= */
+const TIERS=[
+ {n:0,name:'No review needed',who:'Entries stay available for the next visit.',win:'At next visit'},
+ {n:1,name:'Raise at next visit',who:'Add to the visit agenda. No contact before then.',win:'Next scheduled visit'},
+ {n:2,name:'Review this week',who:REVIEWER+' reviews at the Monday huddle and decides whether to call.',win:'Within 7 days'},
+ {n:3,name:'Contact the patient',who:'Clinician judgment only. Never raised automatically.',win:'Set by clinician'}];
+const tierPill=n=>h('span',{class:'pill '+(n===0?'ok':n===1?'neutral':'warn'),text:'Tier '+n+' · '+TIERS[n].name});
+function setMode(m){S.mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m?'true':'false'));
+  $('#v-patient').hidden=m!=='patient';$('#v-clin').hidden=m!=='clin';$('#v-trail').hidden=m!=='trail';
+  if(m==='patient')renderPatient();if(m==='clin')renderClin();if(m==='trail')renderTrail();window.scrollTo(0,0);}
+function cardHead(title,right,ann){return [h('div',{class:'row between'},h('h2',{text:title}),right||null),whyBlock(ann)];}
+function headline(p,R){
+  const parts=[];
+  const top=p.id==='chris'?visitNotes.top.filter(Boolean):[];
+  if(top.length) parts.push('Patient wants to discuss: '+top.map(t=>t.replace(/[.?!]+$/,'')).join('; ')+'.');
+  if(R.ts!=null){const D=DRUGS[p.meds.find(m=>m.current&&!m.prn).drug];
+    parts.push('On '+D.name.toLowerCase()+' for '+R.weeks+' weeks.');
+    if(R.chg==null)parts.push(R.now7==null?'No average pain ratings in the last 7 days.':'The baseline does not support a percentage comparison.');
+    else parts.push('Average pain over the last 7 days is '+f1(R.now7)+' versus '+f1(R.base)+' before the trial ('+pct(R.chg)+'). '+(R.meets?'Meets':'Does not meet')+' the demo response threshold.');
+  }
+  const medUse=Object.entries(R.lastFull?.medUse||{});
+  if(medUse.length) parts.push('Latest reported medicine use: '+medUse.map(([key,value])=>DRUGS[key].name+' — '+value.toLowerCase()).join('; ')+'.');
+  if(R.lastFull?.falls)parts.push('Falls or near-falls, latest check-in: '+R.lastFull.falls.toLowerCase()+'.');
+  if(R.lastFull?.driving)parts.push('Felt unsafe driving, latest check-in: '+R.lastFull.driving.toLowerCase()+'.');
+  if(R.attacks!=null&&R.attacksBase!=null) parts.push('Attacks: about '+Math.round(R.attacks)+' a day, down from '+Math.round(R.attacksBase)+'.');
+  const fx=Object.entries(R.recentFx).filter(([,v])=>v>=2).map(([k])=>k.toLowerCase());
+  if(fx.length) parts.push('Side effects reported in the last 14 days: '+fx.join(', ')+'.');
+  const nf=R.flags.filter(f=>f.hit&&f.tier===2).map(f=>f.name.toLowerCase());
+  if(nf.length) parts.push('Review this week: '+nf.join('; ')+'.');
+  return parts.join(' ');
+}
+function trendChart(p,R){
+  const W=760,H=300,L=34,Rg=50,T=18,B=34,N=S.range;const pw=W-L-Rg,ph=H-T-B;
+  const X=a=>L+((N-1-a)/(N-1))*pw,Y=v=>T+(1-v/10)*ph;
+  const pts=p.entries.filter(e=>ago(e)<N).sort((a,b)=>a.date-b.date);
+  const wrap=h('div',{class:'chart-wrap'});
+  const s=svg('svg',{viewBox:'0 0 '+W+' '+H,role:'img',tabindex:'0','aria-label':'Daily average pain over '+N+' days with medicine changes marked. Use arrow keys to step through entries.'});
+  for(let v=0;v<=10;v+=2)s.append(svg('line',{x1:L,x2:W-Rg,y1:Y(v),y2:Y(v),stroke:'var(--line)'}),svg('text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:'var(--ink-3)','font-family':'var(--mono)'},String(v)));
+  const ticks=[];for(let a=N-1;a>=0;a-=N>30?15:7)ticks.push(a);if(!ticks.includes(0))ticks.push(0);
+  ticks.forEach(a=>s.append(svg('text',{x:X(a),y:H-10,'text-anchor':a===N-1?'start':a===0?'end':'middle','font-size':11,fill:'var(--ink-3)','font-family':'var(--mono)'},a===0?'Today':fmt(addDays(TODAY,-a)))));
+  if(p.def.attacks){const mx=12;pts.forEach(e=>{if(e.attacks==null)return;const hh=Math.min(e.attacks,mx)/mx*ph*.28;s.append(svg('rect',{x:X(ago(e))-2,y:T+ph-hh,width:4,height:hh,fill:'#C9B3EA',opacity:.75}));});}
+  if(R.base!=null){const t=R.base*(1-S.rules.respPct/100);
+    s.append(svg('line',{x1:L,x2:W-Rg,y1:Y(R.base),y2:Y(R.base),stroke:'var(--ink-3)','stroke-dasharray':'4 4'}),svg('text',{x:W-Rg+5,y:Y(R.base)+4,'font-size':10,fill:'var(--ink-2)'},'Baseline '+f1(R.base)),
+      svg('line',{x1:L,x2:W-Rg,y1:Y(t),y2:Y(t),stroke:'var(--ok)','stroke-dasharray':'2 3'}),svg('text',{x:W-Rg+5,y:Y(t)+4,'font-size':10,fill:'var(--ok)'},'−'+S.rules.respPct+'%'));}
+  if(pts.length>1){
+    const paired=pts.filter(e=>e.worst!=null);
+    const up=paired.map((e,i)=>(i?'L':'M')+X(ago(e)).toFixed(1)+' '+Y(e.worst).toFixed(1)).join(' '),lo=paired.slice().reverse().map(e=>'L'+X(ago(e)).toFixed(1)+' '+Y(e.avg).toFixed(1)).join(' ');
+    if(paired.length>1)s.append(svg('path',{d:up+' '+lo+' Z',fill:'var(--accent)','fill-opacity':.1}));
+    s.append(svg('path',{d:pts.map((e,i)=>(i?'L':'M')+X(ago(e)).toFixed(1)+' '+Y(e.avg).toFixed(1)).join(' '),fill:'none',stroke:'var(--accent)','stroke-width':2.2,'stroke-linejoin':'round'}));}
+  p.meds.filter(m=>!m.prn).forEach(m=>m.events.forEach((ev,i)=>{const a=89-ev.d;if(a<N&&a>=0){const x=X(a);s.append(svg('line',{x1:x,x2:x,y1:T-6,y2:T+ph,stroke:'var(--why)','stroke-width':1.5,'stroke-dasharray':'5 3'}),svg('text',{x:x+4,y:T+4,'font-size':10.5,fill:'var(--why)','font-weight':700},(i===0?'Start ':'')+DRUGS[m.drug].name.slice(0,5)+'. '+ev.mg+' mg'));}}));
+  pts.filter(e=>e.note).forEach(e=>s.append(svg('circle',{cx:X(ago(e)),cy:Y(e.avg),r:5,fill:'var(--surface)',stroke:'var(--accent)','stroke-width':2})));
+  const guide=svg('line',{y1:T,y2:T+ph,stroke:'var(--ink-3)',visibility:'hidden'}),dot=svg('circle',{r:5,fill:'var(--accent)',stroke:'#fff','stroke-width':2,visibility:'hidden'});
+  const tip=h('div',{class:'tip',hidden:true});s.append(guide,dot);let cur=-1;
+  const show=i=>{if(i<0||i>=pts.length)return;cur=i;const e=pts[i],x=X(ago(e));guide.setAttribute('x1',x);guide.setAttribute('x2',x);guide.setAttribute('visibility','visible');dot.setAttribute('cx',x);dot.setAttribute('cy',Y(e.avg));dot.setAttribute('visibility','visible');
+    tip.replaceChildren(h('div',{class:'xs faint',text:fmt(e.date,true)}),h('div',{class:'num',style:'font-weight:700',text:'Average '+e.avg+' · worst '+(e.worst??'not answered')}),e.attacks!=null?h('div',{class:'xs',text:e.attacks+' attacks'}):null,e.full?h('div',{class:'xs',text:'Weekly check-in'+(e.pgic?' · PGIC: '+e.pgic:'')}):null,e.note?h('div',{class:'xs',style:'margin-top:3px;max-width:210px',text:'Note: '+e.note}):null);
+    tip.hidden=false;const k=wrap.clientWidth/W,px=x*k;tip.style.top=Math.max(0,Y(e.worst??e.avg)*k-10)+'px';tip.style.left=(px>wrap.clientWidth-230?px-tip.offsetWidth-12:px+12)+'px';};
+  const hide=()=>{guide.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');tip.hidden=true;};
+  s.addEventListener('pointermove',ev=>{const r=s.getBoundingClientRect(),x=(ev.clientX-r.left)*(W/r.width);let b=-1,bd=1e9;pts.forEach((e,i)=>{const d=Math.abs(X(ago(e))-x);if(d<bd){bd=d;b=i;}});show(b);});
+  s.addEventListener('pointerleave',hide);s.addEventListener('blur',hide);
+  s.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft'){ev.preventDefault();show(cur<0?pts.length-1:Math.max(0,cur-1));}if(ev.key==='ArrowRight'){ev.preventDefault();show(cur<0?pts.length-1:Math.min(pts.length-1,cur+1));}if(ev.key==='Escape')hide();});
+  wrap.append(s,tip);return wrap;
+}
+function legend(p){
+  const sw=n=>h('span',{},n);
+  return h('div',{class:'legend'},
+    sw(svg('svg',{width:20,height:8},svg('line',{x1:0,x2:20,y1:4,y2:4,stroke:'var(--accent)','stroke-width':2.2}))),'Daily average',
+    sw(svg('svg',{width:20,height:8},svg('rect',{width:20,height:8,fill:'var(--accent)','fill-opacity':.15}))),'Up to worst',
+    sw(svg('svg',{width:20,height:8},svg('line',{x1:0,x2:20,y1:4,y2:4,stroke:'var(--why)','stroke-dasharray':'5 3','stroke-width':1.5}))),'Medicine change',
+    sw(svg('svg',{width:20,height:8},svg('line',{x1:0,x2:20,y1:4,y2:4,stroke:'var(--ok)','stroke-dasharray':'2 3','stroke-width':1.5}))),S.rules.respPct+'% below baseline',
+    p.def.attacks?[sw(svg('svg',{width:10,height:10},svg('rect',{width:6,height:10,fill:'#C9B3EA'}))),'Attacks a day']:null);
+}
+function heat(p,R,view){
+  const freq={};R.cur.forEach(e=>e.regions.forEach(r=>freq[r]=(freq[r]||0)+1));Object.keys(freq).forEach(k=>freq[k]/=R.cur.length||1);
+  if(view==='face'){const g=svg('g',{});FACE.forEach(f=>['R','L'].forEach(sd=>{const k='face-'+f.id+'-'+sd,v=freq[k]||0;g.append(svg('rect',{x:sd==='R'?30:100,y:f.y-16,width:70,height:f.hh,'clip-path':'url(#fc2)',fill:v?'var(--accent)':'#E3EAEF','fill-opacity':v?.25+.75*v:1,stroke:'#fff','stroke-width':2}));}));
+    return svg('svg',{viewBox:'0 0 200 200',style:'width:120px',role:'img','aria-label':'Face map shaded by how often each zone was reported'},svg('defs',{},svg('clipPath',{id:'fc2'},svg('ellipse',{cx:100,cy:100,rx:70,ry:88}))),g,svg('ellipse',{cx:100,cy:100,rx:70,ry:88,fill:'none',stroke:'#8EA3B2','stroke-width':2}),svg('text',{x:4,y:12,'font-size':12,fill:'var(--ink-3)'},'R'),svg('text',{x:196,y:12,'font-size':12,'text-anchor':'end',fill:'var(--ink-3)'},'L'));}
+  const g=svg('g',{});const draw=(r,mir,k)=>{const s=r.s,fx=x=>mir?200-x:x;let n;if(s[0]==='circle')n=svg('circle',{cx:fx(s[1]),cy:s[2],r:s[3]});else if(s[0]==='ellipse')n=svg('ellipse',{cx:fx(s[1]),cy:s[2],rx:s[3],ry:s[4]});else n=svg('rect',{x:mir?200-s[1]-s[3]:s[1],y:s[2],width:s[3],height:s[4],rx:s[5]});const v=freq[k]||0;n.setAttribute('fill',v?'var(--accent)':'#E3EAEF');n.setAttribute('fill-opacity',v?String(.25+.75*v):'1');n.setAttribute('stroke','#B4C4CF');g.append(n);};
+  REGIONS.forEach(r=>{if(!r.v.includes(view))return;if(r.sided)['L','R'].forEach(sd=>draw(r,(sd==='L')===(view==='back'),r.id+'-'+sd));else draw(r,false,r.id);});
+  return svg('svg',{viewBox:'0 0 200 412',style:'width:80px',role:'img','aria-label':view+' body map'},g);
+}
+function optionsFor(p){
+  const tried=new Set([...p.meds.map(m=>DRUGS[m.drug].cls),...p.prior.map(x=>DRUGS[x.drug].cls)]);
+  const st=c=>{const cur=p.meds.find(m=>m.current&&DRUGS[m.drug].cls===c);const pr=p.prior.find(x=>DRUGS[x.drug].cls===c);return cur?['accent','Current trial']:pr?['neutral','Tried: '+pr.stop.split(';')[0].toLowerCase()]:['ok','Not yet tried'];};
+  if(p.dxKey==='tn') return {lines:[
+    {t:'First line: sodium-channel blockers (carbamazepine or oxcarbazepine)',st:st('Anticonvulsant (sodium-channel)'),src:'EAN guideline on trigeminal neuralgia (Bendtsen et al., Eur J Neurol 2019); NICE CG173'},
+    {t:'Add-on or alternative: lamotrigine, baclofen or gabapentinoids (lower-quality evidence)',st:st('Gabapentinoid'),src:'EAN 2019'},
+    {t:'Refer for neurosurgical opinion (microvascular decompression, radiosurgery, percutaneous procedures) when pain is poorly controlled or medicines are not tolerated',st:['ok','Not yet referred'],src:'EAN 2019; a dose-limiting side effect plus a near-fall are both reported this month'}],
+   missing:['HLA-B*15:02 (and HLA-A*31:01) status before carbamazepine: a pharmacogenetic safety input (CPIC)','Serum sodium, CBC and liver enzymes','Formal falls-risk assessment (age 58, near-fall reported)','Interacting medicines, including hormonal therapy','Driving status on current dose','Alcohol use']};
+  if(p.dxKey==='pdn') return {lines:[
+    {t:'First line: SNRIs, tricyclics or gabapentinoids',st:st('SNRI'),src:'Canadian Pain Society consensus (Moulin 2014); NeuPSIG (Finnerup 2015; Soliman 2025 update)'},
+    {t:'Partial response: combining first-line classes helped people who responded poorly to one drug; the three pathways had similar overall effect',st:['ok','Gabapentinoid not yet tried'],src:'OPTION-DM (Tesfaye, Lancet 2022)'},
+    {t:'Focal pain: topical agents (e.g., lidocaine, high-concentration capsaicin) as second line',st:['ok','Not yet tried'],src:'NeuPSIG (Finnerup 2015)'}],
+   missing:['eGFR (gabapentinoid dosing)','Liver function (duloxetine)','Orthostatic blood pressure and falls risk','Other serotonergic medicines','Alcohol use']};
+  return {lines:[
+    {t:'Evidence note: pregabalin was no better than placebo for sciatica, with more adverse events',st:st('Gabapentinoid'),src:'PRECISE (Mathieson et al., NEJM 2017)'},
+    {t:'Guideline: do not offer gabapentinoids or other antiepileptics for sciatica',st:['warn','Conflicts with current trial'],src:'NICE NG59 (low back pain and sciatica)'},
+    {t:'Consider multidisciplinary review: physiotherapy, interventional or surgical opinion if deficits progress (new foot symptoms reported)',st:['ok','Not yet discussed'],src:'NICE NG59; NeuPSIG notes weaker evidence in radicular pain'}],
+   missing:['Sedation and safety at work','Opioid co-prescription (respiratory depression risk with gabapentinoids)','eGFR','Driving on current dose','Follow-up on positive mood screen']};
+}
+function reconRows(p,O){
+  return [['Current medicines and doses','Patient-entered; confirm at visit','warn'],
+    ['Prior trials and reasons stopped',p.prior.length?p.prior.length+' recorded':'None recorded',p.prior.length?'ok':'neutral'],
+    ['Relief, side effects and missed doses','Patient-reported weekly','ok']].concat(O.missing.map(m=>[m,'Needs verification','crit']));}
+function reviewBox(p){
+  p.reviews=p.reviews||[];
+  const box=h('div',{class:'stack',style:'gap:8px;margin-top:6px'});
+  const draw=(open)=>{box.replaceChildren(
+    h('div',{class:'row between'},h('span',{class:'label',text:'Review decisions (simulated)'}),open?null:h('button',{class:'btn sm primary',type:'button',onclick:()=>draw(true)},'Record review decision')),
+    open?h('div',{class:'stack',style:'gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px'},
+      h('label',{class:'small',for:'rv-t',text:'Decision'}),
+      h('select',{class:'input',id:'rv-t'},['Tier 0 · no action','Tier 1 · raise at next visit','Tier 2 · reviewed this week, no call','Tier 3 · contact the patient'].map(o=>h('option',{},o))),
+      h('label',{class:'small',for:'rv-r',text:'Rationale'}),
+      h('textarea',{class:'input',id:'rv-r',placeholder:'e.g. Near-fall since dose increase; discussed with physician; call booked.'}),
+      h('div',{class:'row'},h('button',{class:'btn sm primary',type:'button',onclick:()=>{p.reviews.unshift({t:$('#rv-t').value,r:$('#rv-r').value||'No rationale entered',d:TODAY});draw(false);}},'Save decision'),h('button',{class:'btn sm',type:'button',onclick:()=>draw(false)},'Cancel'))):null,
+    p.reviews.length?p.reviews.map(v=>h('div',{class:'flag'},h('span',{class:'pill accent',text:v.t.split(' · ')[0]}),h('span',{class:'what',text:fmt(v.d,true)+' · '+REVIEWER}),h('span',{class:'why',text:v.t.split(' · ')[1]+'. '+v.r}))):h('p',{class:'xs faint',text:'No decision recorded yet. The reviewer records the tier chosen and why, so the record shows who acted and when.'}));};
+  draw(false);return box;}
+function renderClin(){
+  const root=$('#v-clin');root.replaceChildren();
+  const p=byId[S.clinId];const R=analyze(p,S.range);
+  const queue=h('aside',{class:'queue','aria-label':'Monday review queue'},h('span',{class:'label',text:'Monday review queue'}),
+    PATIENTS.map(q=>{const A=analyze(q,14);return h('button',{type:'button',class:'qitem','aria-current':q.id===S.clinId?'true':'false',onclick:()=>{S.clinId=q.id;renderClin();}},
+      h('div',{class:'row between'},h('b',{},q.name),h('span',{class:'pill '+(A.tier>=2?'warn':A.tier===1?'neutral':'ok'),text:'Tier '+A.tier})),
+      h('span',{class:'small',text:q.dx}),h('span',{class:'small',text:A.flags.filter(f=>f.hit).length+' flags · visit in '+q.visit+' days'}));}),
+    h('p',{class:'xs',style:'color:#8FB0CB;margin-top:6px',text:'Reviewer: '+REVIEWER+'. Weekly review, Mondays. Not monitored in real time.'}));
+  const main=h('div',{class:'cmain'});
+  main.append(h('div',{class:'chead'},
+    h('div',{},h('span',{class:'label',text:'Pre-visit summary · demonstration scenario: '+p.scenario}),h('h1',{text:p.name+' · '+p.age}),
+      h('div',{class:'facts'},h('span',{text:p.sex+' / '+p.gender}),h('span',{text:p.dx}),h('span',{text:'Visit '+fmt(addDays(TODAY,p.visit),true)}),h('span',{text:p.intake}))),
+    h('div',{class:'row'},h('span',{class:'small muted',text:'Period'}),h('div',{class:'seg'},[30,90].map(n=>h('button',{type:'button','aria-pressed':S.range===n?'true':'false',onclick:()=>{S.range=n;renderClin();}},n+' days'))))));
+  const left=h('div',{class:'stack',style:'gap:16px;min-width:0'}),right=h('div',{class:'stack',style:'gap:16px;min-width:0'});
+  main.append(h('div',{class:'cgrid'},left,right));
+
+  /* summary */
+  const stat=(l,v,d)=>h('div',{class:'stat'},h('span',{class:'label',text:l}),h('span',{class:'v num',text:v}),h('span',{class:'d',text:d}));
+  left.append(h('div',{class:'card stack'},...cardHead('What changed',tierPill(R.tier),CANN.summary),
+    h('p',{class:'headline',text:headline(p,R)}),
+    h('div',{class:'stats'},
+      stat('Avg pain, 7 d',f1(R.now7),'Baseline '+f1(R.base)),
+      stat('Change',pct(R.chg),R.chg==null?'Insufficient data':R.meets?'Meets demo threshold':'Threshold not met'),
+      R.attacks!=null?stat('Attacks / day',f1(R.attacks),'Baseline '+f1(R.attacksBase)):stat('Worst pain',f1(R.worst),'Average of daily worst'),
+      stat('Interference',f1(R.interf),'1–5, prior '+f1(R.interfPrior)),
+      stat('Check-ins',Math.round(R.adherence*100)+'%',R.cur.length+' of '+R.N+' days'))));
+  /* trend */
+  left.append(h('div',{class:'card stack'},...cardHead('Pain and treatment over time',h('span',{class:'xs faint',text:'0–10 · hover or use arrow keys'})),trendChart(p,R),legend(p)));
+  /* response */
+  const cm=p.meds.find(m=>m.current&&!m.prn);const CD=DRUGS[cm.drug];
+  left.append(h('div',{class:'card stack'},...cardHead('Treatment response: is the current trial working?',h('span',{class:'pill info',text:'Level 1'}),CANN.response),
+    h('div',{class:'tablewrap'},h('table',{},h('thead',{},h('tr',{},['Measure','Before trial','Last 7 days','Change','Threshold','Status'].map(x=>h('th',{text:x})))),
+      h('tbody',{},
+        h('tr',{},h('td',{text:'Average pain (NRS)'}),h('td',{class:'num',text:f1(R.base)}),h('td',{class:'num',text:f1(R.now7)}),h('td',{class:'num',text:R.chg==null?'n/a':pct(R.chg)+' ('+signed(R.now7-R.base)+')'}),h('td',{text:'≥'+S.rules.respPct+'% and ≥'+S.rules.respPts+' pts (demo rule)'}),h('td',{},h('span',{class:'pill '+(R.chg==null?'neutral':R.meets?'ok':'warn'),text:R.chg==null?'Insufficient data':R.meets?'Responder':'Threshold not met'}))),
+        R.attacks!=null?h('tr',{},h('td',{text:'Attacks per day'}),h('td',{class:'num',text:f1(R.attacksBase)}),h('td',{class:'num',text:f1(R.attacks)}),h('td',{class:'num',text:pct((R.attacks-R.attacksBase)/R.attacksBase*100)}),h('td',{text:'Descriptive'}),h('td',{text:''})):null,
+        h('tr',{},h('td',{text:'PGIC (latest)'}),h('td',{text:'n/a'}),h('td',{text:R.pgic||'n/a'}),h('td',{text:''}),h('td',{text:'"Much improved" or better'}),h('td',{},h('span',{class:'pill '+(['Much improved','Very much improved'].includes(R.pgic)?'ok':'neutral'),text:['Much improved','Very much improved'].includes(R.pgic)?'Agrees':'Check'}))),
+        h('tr',{},h('td',{text:'Side effects (14 d)'}),h('td',{text:''}),h('td',{text:Object.keys(R.recentFx).length?Object.entries(R.recentFx).map(([k,v])=>k+' ('+['','mild','moderate','severe'][v]+')').join(', '):'None'}),h('td',{}),h('td',{text:'Safety-relevant = flag'}),h('td',{},Object.keys(R.recentFx).some(k=>SAFETY_FX.includes(k))?h('span',{class:'pill warn',text:'Review'}):h('span',{class:'pill ok',text:'OK'})))))),
+    h('p',{class:'xs faint',text:'Current trial: '+CD.name+' since '+fmt(dDate(cm.events[0].d))+' ('+R.weeks+' weeks). Baseline is the 14 days before the start date. Patient-entered medicines are unconfirmed until reviewed at the visit.'})));
+  /* meds history */
+  left.append(h('div',{class:'card stack'},...cardHead('Medication history',h('span',{class:'pill warn',text:'Patient-entered'})),
+    h('div',{class:'tablewrap'},h('table',{},h('thead',{},h('tr',{},['Medicine','Class','Dose','Dates','Outcome / reason stopped'].map(x=>h('th',{text:x})))),
+      h('tbody',{},p.meds.map(m=>h('tr',{},h('td',{},h('b',{},DRUGS[m.drug].name)),h('td',{text:DRUGS[m.drug].cls}),h('td',{class:'num',text:m.prn?'PRN':currentDose(m,89)+' mg/d'}),h('td',{text:m.prn?'Long-standing':'Since '+fmt(dDate(m.events[0].d))}),h('td',{text:m.events.map(e=>e.txt).join(' → ')}))),
+        p.prior.map(x=>h('tr',{style:'color:var(--ink-2)'},h('td',{text:DRUGS[x.drug].name}),h('td',{text:DRUGS[x.drug].cls}),h('td',{class:'num',text:'max '+x.maxmg+' mg/d'}),h('td',{text:x.when}),h('td',{text:x.stop}))))))));
+  /* where & what */
+  const qc={};R.cur.forEach(e=>e.qualities.forEach(q=>qc[q]=(qc[q]||0)+1));
+  const isFace=p.dxKey==='tn';
+  left.append(h('div',{class:'card stack'},...cardHead('Where and what it feels like'),
+    h('div',{class:'row',style:'align-items:flex-start;gap:18px'},isFace?heat(p,R,'face'):h('div',{class:'row',style:'gap:6px'},heat(p,R,'front'),heat(p,R,'back')),
+      h('div',{class:'stack grow',style:'gap:6px;flex-basis:240px'},h('span',{class:'label',text:'Words used most'}),h('div',{class:'chips'},Object.entries(qc).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([q,n])=>h('span',{class:'pill neutral',text:q+' · '+n}))),
+        h('span',{class:'label',style:'margin-top:6px',text:'Interference domains (1–5), bar = now, tick = prior period'}),
+        ...INTERF.map(([k,l])=>{const c=mean(R.cur.filter(e=>e.full&&e.interf[k]!=null).map(e=>e.interf[k])),pr=mean(R.prior.filter(e=>e.full&&e.interf[k]!=null).map(e=>e.interf[k]));if(c==null)return null;
+          return h('div',{style:'display:grid;grid-template-columns:9rem 1fr 2.5rem;gap:8px;align-items:center'},h('span',{class:'xs',text:l}),h('div',{class:'bar'},h('i',{style:'width:'+((c-1)/4*100)+'%'}),pr!=null?h('b',{style:'left:'+((pr-1)/4*100)+'%'}):null),h('span',{class:'num xs',text:f1(c)}));})))));
+
+  /* right column: flags + pathway */
+  right.append(h('div',{class:'card stack'},...cardHead('Why this was flagged',h('span',{class:'xs faint',text:R.flags.filter(f=>f.hit).length+' of '+R.flags.length+' rules met'}),CANN.flags),
+    h('div',{class:'stack',style:'gap:7px'},R.flags.slice().sort((a,b)=>(b.hit-a.hit)||(b.tier-a.tier)).map(f=>h('div',{class:'flag'+(f.hit?' hit':'')},h('span',{class:'pill '+(f.hit?'warn':'neutral'),text:f.hit?'Met':'Not met'}),h('span',{class:'what',text:f.name+(f.hit?' → tier '+f.tier:'')}),h('span',{class:'why',text:f.why})))),
+    h('span',{class:'label',style:'margin-top:4px',text:'Review pathway'}),
+    h('div',{class:'stack',style:'gap:6px'},TIERS.map(t=>h('div',{class:'flag',style:t.n===R.tier?'border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:#fff':''},h('span',{class:'pill neutral',text:'T'+t.n}),h('span',{class:'what',text:t.name+(t.n===R.tier?' (current)':'')}),h('span',{class:'why',text:t.who+' Window: '+t.win+'.'})))),reviewBox(p)));
+  /* burden */
+  right.append(h('div',{class:'card stack'},...cardHead('Medication burden score',h('span',{class:'pill why',text:'Illustrative'}),CANN.burden),
+    h('div',{class:'row',style:'align-items:baseline;gap:8px'},h('span',{class:'num',style:'font-size:2rem;font-weight:800',text:f1(R.burdenTotal)}),h('span',{class:'small muted',text:'units · medicines alone: '+f1(R.burdenTotal-R.fxScore)+' now vs '+f1(R.burdenPrev)+' 30 days ago'})),
+    h('table',{},h('thead',{},h('tr',{},['Medicine','Weight','Dose ÷ DDD','Score'].map(x=>h('th',{text:x})))),
+      h('tbody',{},R.burden.map(b=>h('tr',{},h('td',{text:b.name}),h('td',{class:'num',text:b.w}),h('td',{class:'num',text:b.mg+'/'+b.ddd+' = '+b.ratio.toFixed(2)}),h('td',{class:'num',text:b.score.toFixed(2)}))),
+        h('tr',{},h('td',{text:'Side-effect load'}),h('td',{}),h('td',{class:'num',text:Object.keys(R.recentFx).length+' reported'}),h('td',{class:'num',text:R.fxScore.toFixed(2)})))),
+    h('p',{class:'xs faint',text:'Illustrative score uses class weights, dose fractions, an as-needed adjustment and side-effect load. WHO defined daily dose (DDD) is a reference unit for drug use. The final TN-MBI scoring rule awaits Delphi consensus and validation.'})));
+  /* options panel */
+  const O=optionsFor(p);
+  right.append(h('div',{class:'card stack',style:'border:2px solid var(--accent)'},...cardHead('Options to consider',h('span',{class:'pill info',text:'Level 2 · clinician only'}),p.dxKey==='tn'?CANN.options:CANN.options.slice(0,1)),
+    h('div',{class:'level','aria-label':'Four-level spectrum'},h('div',{},'1 · Track response'),h('div',{class:'on'},'2 · Clinician options'),h('div',{class:'park'},'3 · Patient triage (parked)'),h('div',{class:'park'},'4 · Drug advice to patients (parked)')),
+    h('p',{class:'xs muted',text:'Diagnosis-level guideline reminders with generic examples and cited sources. For routine review. Supports and does not replace clinical judgment. Draft content for clinical advisors to review.'}),
+    ...O.lines.map(l=>h('div',{class:'opt'},h('div',{class:'row between',style:'align-items:flex-start;flex-wrap:nowrap'},h('span',{class:'small',style:'font-weight:600',text:l.t}),h('span',{class:'pill '+l.st[0],text:l.st[1]})),h('span',{class:'src',text:'Basis: '+l.src}))),
+    h('div',{class:'stack',style:'gap:6px;margin-top:4px'},h('span',{class:'label',text:'Medication reconciliation before any decision'}),
+      reconRows(p,O).map(([t,st,c])=>h('div',{class:'row between',style:'flex-wrap:nowrap;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)'},h('span',{class:'small',style:'max-width:62%',text:t}),h('span',{class:'pill '+c,style:'white-space:normal;text-align:right',text:st})))),
+    h('p',{class:'xs faint',text:'Items marked “needs verification” are not collected by this app and must come from the chart or the clinician.'})));
+  /* settings */
+  const chk=(k,l,locked)=>h('div',{class:'cfgrow'},h('label',{for:'c-'+k,text:l}),h('input',{type:'checkbox',id:'c-'+k,checked:locked||S.cfg[k]?true:false,disabled:locked,onchange:e=>{S.cfg[k]=e.target.checked;renderClin();}}));
+  const num=(k,l,mn,mx,st)=>h('div',{class:'cfgrow'},h('label',{for:'r-'+k,text:l}),h('input',{type:'number',id:'r-'+k,min:mn,max:mx,step:st,value:S.rules[k],onchange:e=>{const v=parseFloat(e.target.value);if(!isNaN(v))S.rules[k]=clamp(v,mn,mx);renderClin();}}));
+  right.append(h('div',{class:'card stack',style:'gap:2px'},...cardHead('Check-in setup and rules',null,CANN.settings),
+    h('p',{class:'xs muted',style:'margin-bottom:4px',text:'Changes apply to the patient app and the flags straight away.'}),
+    chk('nrs','Pain intensity 0–10 (always on)',true),chk('bodymap','Body and face map'),chk('quality','Symptom words'),chk('interference','Daily-life interference'),chk('meds','Medicines and side effects'),chk('mood','Mood screen (PHQ-2 / GAD-2)'),chk('pgic','Global change (PGIC)'),chk('daily','Optional daily quick tap'),
+    num('respPct','Response threshold (%)',10,60,5),num('respPts','Response threshold (points)',1,4,.5),num('trialWeeks','Weeks before "no response" flag',2,16,1),num('rise','Weekly rise in average pain',.5,5,.5),num('worst','Worst-pain rating',5,10,1),num('phq','PHQ-2 cut-off',2,6,1)));
+  root.append(h('div',{class:'clin'},queue,main));
+}
+
+/* =========================================================
+   DESIGN TRAIL
+   ========================================================= */
+const CHANGES=[
+ ['Primary mock case changed from sciatica to trigeminal neuralgia; three cases now (TN, painful diabetic neuropathy, radiculopathy)','TA review; Dr. Hodaie (TN cohort)','Adapt to local context','Innovation (evidence strength)','built'],
+ ['Treatment-response layer: medicines, dose history, adherence, prior trials and reasons stopped','TA ("low-regret"); NeuPSIG 2025 trial-and-titrate; OPTION-DM','Select, tailor, implement','Innovation (relative advantage)','built'],
+ ['Response rule ≥30% and ≥2 points from the pre-trial baseline, anchored by PGIC','Farrar 2001; IMMPACT (Dworkin 2008)','Select, tailor, implement','Innovation (evidence)','built'],
+ ['Structured side effects, falls and driving items','TA safety-input list','Assess barriers','Individuals (needs)','built'],
+ ['Mood screen (PHQ-2/GAD-2) with an always-visible 9-8-8 route and no self-harm item','TA safety-input list; not-monitored scope','Assess barriers','Inner setting (no real-time capacity)','built'],
+ ['Weekly + pre-visit cadence; optional 10-second daily tap','Lived-experience critiques (effort); Manage My Pain retention (45% → 28%)','Adapt to local context','Individuals (capability, motivation)','built'],
+ ['PROMIS-style interference replaces BPI wording; NPSI/DN4 marked licence-pending','Instrument licensing review','Adapt to local context','Outer setting (policy)','built'],
+ ['Named reviewer, tiered response windows; Tier 3 never automatic','PRO-TECT core components; Cohen 2016','Select, tailor, implement','Inner setting (workflow)','built'],
+ ['Visit agenda ("my top 3") feeds the clinician headline','Greenhalgh 2018; patient conversations','Select, tailor, implement','Process (engaging)','built'],
+ ['Sex at birth and gender asked separately; pregnancy potential','CIHR SGBA+; women\'s-health focus; TA list','Adapt to local context','Individuals','built'],
+ ['Illustrative medication-burden score using class weights, dose fractions and reported side effects','Dr. Hodaie (medication exposure); MQS III; WHO ATC/DDD Toolkit','Knowledge creation (tool)','Innovation (design)','prototype'],
+ ['Options to consider: Level 2, cited guideline reminders, missing safety inputs shown','TA four-level spectrum; Health Canada SaMD 2019; FDA CDS 2026','Select, tailor, implement','Outer setting (regulation)','prototype'],
+ ['Guided walkthrough (15 steps) through patient, care-team and design views','My own clinical demo version; Session 5 (effective communication)','Disseminate (presentation)','Process (engaging)','built'],
+ ['Medication reconciliation checklist: recorded, patient-reported, needs verification','TA safety-input list; my clinical demo version','Select, tailor, implement','Individuals (needs)','built'],
+ ['Reviewer records each decision and rationale (simulated)','PRO-TECT; Cohen 2016 (unclear responsibility); my clinical demo version','Select, tailor, implement','Inner setting (workflow)','built'],
+ ['Pharmacogenetics: HLA-B*15:02 shown as a missing safety input; PGx-guided dosing parked','RWTH Aachen professor; CPIC guideline','Identify knowledge','Innovation','parked'],
+ ['Level 3 patient routing and Level 4 drug advice to patients','TA; regulator and PI questions; conflict of interest (pharma)','Assess barriers','Outer setting','parked'],
+ ['Paid patient partners co-design V3 (SPOR; IAP2 Consult → Involve)','Course facilitators\' feedback (SPOR)','Monitor / evaluate','Process (engaging)','next'],
+ ['EMR integration, real-time monitoring, diagnosis','Own proposal scope','n/a','n/a','out']
+];
+let trailFilter='all';
+function renderTrail(){
+  const root=$('#v-trail');root.replaceChildren();
+  const lab={built:['status-built','Built in V2'],prototype:['status-built','Built (draft)'],parked:['status-parked','Parked'],next:['status-next','Next step'],out:['status-out','Out of scope']};
+  const rows=CHANGES.filter(c=>trailFilter==='all'||c[4]===trailFilter||(trailFilter==='built'&&c[4]==='prototype'));
+  root.append(h('div',{class:'trail'},
+   h('div',{},h('span',{class:'label',text:'Design trail'}),h('h1',{text:'What changed from V1 to V2, and why'}),h('p',{class:'muted',style:'max-width:80ch;margin-top:4px',text:'Every change is traced to a piece of feedback or evidence, the Knowledge-to-Action phase it belongs to, and the CFIR domain it addresses. Nothing here counts as research data. All input was informal consultation, as the proposal specified.'})),
+   h('div',{class:'card stack'},h('h2',{text:'The four-level spectrum (from the TA review)'}),h('div',{class:'riskbar'}),
+    h('div',{class:'spectrum'},
+     [['1','Treatment-response tracking','Records medicines, response and side effects. No recommendations.','Tracking-only concept; assess intended use before launch','built'],
+      ['2','Clinician-facing options panel','Guideline-level, drug-class "options to consider" with visible reasoning.','Regulatory assessment needed before clinical use','built'],
+      ['3','Patient-facing triage','Routes the patient to a pharmacist, prescriber or pathway.','Higher: "drives" care for patients','parked'],
+      ['4','Direct drug recommendations to patients','Tells patients what to take.','Highest-risk concept in this framework','parked']].map(([n,t,d,r,s])=>h('div',{class:'lvl '+s},h('div',{class:'row between'},h('span',{class:'pill '+(s==='built'?'accent':'warn'),text:'Level '+n}),h('span',{class:s==='built'?'status-built':'status-parked',text:s==='built'?'In V2':'Parked'})),h('b',{text:t}),h('span',{class:'small',text:d}),h('span',{class:'xs faint',text:r})))),
+    h('p',{class:'small muted',text:'Evidence used in the design: phenotype-to-drug matching rests on small studies using lab sensory testing (Baron 2017; Demant 2014). OPTION-DM found similar pain relief across three pathways for painful diabetic neuropathy. Treatment-response tracking is the stronger, evidence-backed story, so V2 builds Levels 1–2 and parks 3–4 as questions for the PI and a regulatory advisor.'})),
+   h('div',{class:'card stack'},h('div',{class:'row between'},h('h2',{text:'Decision log'}),
+     h('div',{class:'seg filterbar'},[['all','All ('+CHANGES.length+')'],['built','Built'],['parked','Parked'],['next','Next'],['out','Out of scope']].map(([k,l])=>h('button',{type:'button','aria-pressed':trailFilter===k?'true':'false',onclick:()=>{trailFilter=k;renderTrail();}},l)))),
+    h('div',{class:'tablewrap'},h('table',{},h('thead',{},h('tr',{},['#','Change','Source of feedback or evidence','KTA phase','CFIR 2022 domain','Status'].map(x=>h('th',{text:x})))),
+     h('tbody',{},rows.map(c=>h('tr',{},h('td',{class:'num',text:CHANGES.indexOf(c)+1}),h('td',{text:c[0]}),h('td',{class:'small',text:c[1]}),h('td',{class:'small',text:c[2]}),h('td',{class:'small',text:c[3]}),h('td',{},h('span',{class:lab[c[4]][0],text:lab[c[4]][1]})))))))),
+   h('div',{class:'card stack'},h('h2',{text:'Still open (for the PI, clinical advisors and a regulatory advisor)'}),
+    h('ol',{class:'small',style:'margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px'},
+     h('li',{},'Is the pharma interest in the recommendation logic or in the data (endpoint-grade PROs, real-world evidence)?'),
+     h('li',{},'Who is the intended user of any triage output: clinician, pharmacist or patient?'),
+     h('li',{},'Which condition first? Trigeminal neuralgia (Hodaie cohort) is the proposed first version.'),
+     h('li',{},'Who owns, maintains and is accountable for the clinical rules and burden-index weights?'),
+     h('li',{},'Quality improvement or research? Request a UHN REB determination (TCPS 2, Article 2.5).')))));
+}
+
+
+/* =========================================================
+   guided walkthrough
+   ========================================================= */
+function cardByTitle(t){const hs=[...document.querySelectorAll('h2')].filter(x=>x.textContent.trim().startsWith(t));return hs.length?hs[0].closest('.card'):null;}
+function prepDraft(stepKey){S.draft=newDraft();const D=S.draft;D.regions.add('face-V2-R');D.regions.add('face-V3-R');D.now=4;D.avg=4;D.worst=6;D.attacks=2;
+  D.med.carbamazepine='As prescribed';D.fx.set('Dizziness',2);D.fx.set('Unsteady or near-fall',2);D.falls='Near-fall';D.driving='No';D.mood={interest:1,down:1,nervous:1,worry:0};D.pgic='Much improved';
+  S.screen='checkin';S.mapView='face';S.step=Math.max(0,steps().indexOf(stepKey));}
+const TOUR=[
+ {k:'Patient app',t:'Meet Chris, a mock patient',b:'Chris is 58 and lives with trigeminal neuralgia. Her medicine was increased twelve days ago. The home screen asks for one check-in a week and one before each visit, rather than a daily diary.',src:'Why: engagement declined in Manage My Pain (Bhatia 2021), and people with lived experience described tracking as work.',go:()=>{S.screen='today';setMode('patient');},hi:()=>document.querySelector('.hero')},
+ {k:'Patient app',t:'The trend shows when the medicine changed',b:'The 14-day trend marks the dose increase, so Chris and her team can see the response to a treatment trial rather than a list of numbers.',src:'Why: treatment-response tracking is the evidence-backed job (TA review; NeuPSIG 2025; OPTION-DM 2022).',go:()=>{S.screen='today';setMode('patient');},hi:()=>[...document.querySelectorAll('.pcard')].find(x=>x.textContent.includes('Your last 2 weeks'))},
+ {k:'Patient app',t:'Honest about what the app is not',b:'Every screen says the app is not watched in real time and gives the urgent route. Nobody should mistake a tracker for a crisis line.',src:'Why: real-time triage was out of scope in the proposal.',go:()=>{S.screen='today';setMode('patient');},hi:()=>document.querySelector('.notice.warn')},
+ {k:'Weekly check-in',t:'Where it hurts, in the trigeminal zones',b:'Chris marks her right cheek and jaw on a face map divided into the three branches of the trigeminal nerve. A list of chips repeats the choice for anyone who cannot use the map.',src:'Why: the main case moved from sciatica to trigeminal neuralgia after the TA review and Dr. Hodaie’s input.',go:()=>{prepDraft('where');setMode('patient');},hi:()=>document.querySelector('.mapbox')},
+ {k:'Weekly check-in',t:'What the medicine costs her',b:'New in Version 2: whether she took it as prescribed, which side effects she noticed, and whether she had a fall or near-fall or felt unsafe driving.',src:'Why: the TA listed side effects, falls and driving as missing safety inputs.',go:()=>{prepDraft('meds');setMode('patient');},hi:()=>document.querySelector('.pcontent .pcard')},
+ {k:'Weekly check-in',t:'Mood, with a safety net',b:'Two-question screens for low mood and anxiety. The app does not ask about self-harm between visits because nobody is watching in real time; 9-8-8 is always on screen instead.',src:'Why: mood and suicidality screening was on the TA’s safety list; the safety net follows the not-monitored scope.',go:()=>{prepDraft('mood');setMode('patient');},hi:()=>document.querySelector('.notice.crit')},
+ {k:'Care team',t:'One sentence first',b:'Before Chris’s visit, her team reads a plain-language summary that starts with her own agenda, then whether the current trial is working.',src:'Why: clinicians name data volume and workflow fit as barriers (Cohen 2016); PROs help when built into the consultation (Greenhalgh 2018).',go:()=>{S.clinId='chris';setMode('clin');},hi:()=>cardByTitle('What changed')},
+ {k:'Care team',t:'Pain and treatment on one timeline',b:'Ninety days of average pain, the medicine start and the dose increase, her baseline, and a line 30% below it. Purple bars are attacks per day.',src:'Why: about 30% or 2 points was clinically meaningful in the study (Farrar 2001).',go:()=>{S.clinId='chris';setMode('clin');},hi:()=>cardByTitle('Pain and treatment')},
+ {k:'Care team',t:'Is the trial working?',b:'Average pain is down about 46% and her global impression agrees, so she meets the responder threshold. But the near-fall is flagged for review.',src:'Why: the TA called treatment-response tracking the low-regret layer to build first.',go:()=>{S.clinId='chris';setMode('clin');},hi:()=>cardByTitle('Treatment response')},
+ {k:'Care team',t:'Transparent flags, a named reviewer',b:'Each flag shows its rule. The near-fall raises Tier 2: a named nurse reviews it this week and records the decision and why. Contacting the patient (Tier 3) is never automatic.',src:'Why: PRO-TECT’s core components are actionable alerts and a person responsible.',go:()=>{S.clinId='chris';setMode('clin');},hi:()=>cardByTitle('Why this was flagged')},
+ {k:'Care team',t:'Options to consider (Level 2)',b:'Guideline reminders at the drug-class level, with the basis for each line, then a reconciliation checklist: what is recorded, what is patient-reported, and what still needs verification, such as HLA-B*15:02 before carbamazepine.',src:'Why: the TA’s four-level spectrum; regulatory assessment would be needed; the pharmacogenetics suggestion from RWTH Aachen.',go:()=>{S.clinId='chris';setMode('clin');},hi:()=>cardByTitle('Options to consider')},
+ {k:'Care team',t:'Same rules, different diagnosis',b:'Raza, 41, has L5 radiculopathy and is on pregabalin. The panel now notes that PRECISE found pregabalin no better than placebo for sciatica, and that NICE advises against it.',src:'Why: the TA noted that drug evidence is weaker in radicular pain.',go:()=>{S.clinId='raza';setMode('clin');},hi:()=>cardByTitle('Options to consider')},
+ {k:'Care team',t:'An illustrative medication-burden score',b:'This worked example combines medication weights, dose fractions and reported side effects. The reference dose is a measurement unit for drug use.',src:'Why: the proposed TN-MBI capstone will define and test the index. TRACE-NeP could collect patient reports in a later phase.',go:()=>{S.clinId='chris';setMode('clin');},hi:()=>cardByTitle('Medication burden')},
+ {k:'Design trail',t:'Where the line is drawn',b:'Levels 1 and 2 are built. Patient triage and drug advice to patients are parked as questions for the PI and a regulatory adviser.',src:'Why: TA review; OPTION-DM; PRECISE; regulatory guidance.',go:()=>{setMode('trail');},hi:()=>document.querySelector('.trail .card')},
+ {k:'Design trail',t:'Every decision has a source',b:'Nineteen changes from Version 1 to Version 2, each linked to the person or paper that prompted it, its Knowledge-to-Action phase and its CFIR domain.',src:'This log is Deliverable 4 from the proposal.',go:()=>{trailFilter='all';setMode('trail');},hi:()=>document.querySelectorAll('.trail .card')[1]}
+];
+let tourEl=null;
+function clearHi(){document.querySelectorAll('.tour-hi').forEach(x=>x.classList.remove('tour-hi'));}
+function showTour(i){
+  S.tour=i;$('#tourBtn').setAttribute('aria-pressed','true');
+  const st=TOUR[i];st.go();
+  if(!tourEl){tourEl=h('div',{class:'tour',role:'dialog','aria-label':'Guided walkthrough'});document.body.append(tourEl);}
+  tourEl.replaceChildren(
+    h('div',{class:'row between'},h('span',{class:'k',text:st.k+' · step '+(i+1)+' of '+TOUR.length}),h('button',{type:'button','aria-label':'Close walkthrough',onclick:endTour,style:'min-height:28px;padding:2px 9px'},'×')),
+    h('div',{class:'bar'},h('i',{style:'width:'+((i+1)/TOUR.length*100)+'%'})),
+    h('h3',{text:st.t}),h('p',{text:st.b}),h('p',{class:'src',text:st.src}),
+    h('div',{class:'btns'},h('button',{type:'button',disabled:i===0,onclick:()=>showTour(i-1)},'Back'),
+      i<TOUR.length-1?h('button',{type:'button',class:'go',onclick:()=>showTour(i+1)},'Next'):h('button',{type:'button',class:'go',onclick:endTour},'Finish')));
+  requestAnimationFrame(()=>{clearHi();const el=st.hi&&st.hi();if(el){el.classList.add('tour-hi');el.scrollIntoView({block:'start',behavior:'smooth'});const r=el.getBoundingClientRect();tourEl.classList.toggle('left',r.left+r.width/2>innerWidth*0.55);}});
+}
+function endTour(){S.tour=null;clearHi();if(tourEl){tourEl.remove();tourEl=null;}$('#tourBtn').setAttribute('aria-pressed','false');}
+document.addEventListener('keydown',e=>{if(S.tour==null)return;if(e.key==='ArrowRight'&&S.tour<TOUR.length-1)showTour(S.tour+1);if(e.key==='ArrowLeft'&&S.tour>0)showTour(S.tour-1);if(e.key==='Escape')endTour();});
+
+/* =========================================================
+   boot
+   ========================================================= */
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('#tourBtn').addEventListener('click',()=>{S.tour==null?showTour(0):endTour();});
+$('#whyBtn').addEventListener('click',()=>{S.why=!S.why;$('#whyBtn').setAttribute('aria-pressed',S.why?'true':'false');setMode(S.mode);});
+const q=new URLSearchParams(location.search);
+if(q.get('why')==='1'){S.why=true;$('#whyBtn').setAttribute('aria-pressed','true');}
+if(q.get('screen'))S.screen=q.get('screen');
+if(q.get('p'))S.clinId=q.get('p');
+setMode(q.get('mode')||'patient');
+if(q.get('tour'))showTour(clamp((parseInt(q.get('tour'),10)||1)-1,0,TOUR.length-1));
+})();
+</script>
+</body>
+</html>

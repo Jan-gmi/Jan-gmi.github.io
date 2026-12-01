@@ -4,35 +4,57 @@ title: "Research"
 
 ![Presenting "Machine Learning-Based Prediction of Pain Relief Following Surgery for Trigeminal Neuralgia" at CAN-ACN 2026.](files/images/poster_full.jpg)
 
-### Current Project
+### Current Projects
 
-**Machine Learning-Based Prediction of Pain Recurrence Following Trigeminal Neuralgia Surgery**
-Hodaie Lab, Toronto Western Hospital Krembil Brain Institute | Sept 2025 – Apr 2026
-Principal Investigator: Mojgan Hodaie, MD, MSc, FRCSC | Supervisor: Jerry Li, PhD Candidate
+**Pre-surgical MRI Morphometry and Clinical Variables for Machine Learning-Based Prediction of Pain Recurrence Following Trigeminal Neuralgia Surgery**
+Graduate Researcher (previously Senior Thesis Student), Hodaie Lab, Toronto Western Hospital, Krembil Brain Institute | Sept 2025 – Present
+Principal Investigator: Mojgan Hodaie, MD, MSc, FRCSC | UofT Department of Surgery
 
-Curated a multimodal dataset of 350+ trigeminal neuralgia patients from the TWH facial pain clinic, extracting clinical variables from EPIC EMR. Developed machine learning classification models (XGBoost, SHAP) for individualized pain-free survival estimation and recurrence prediction, using PyRadiomics for radiomic feature extraction from high-resolution MRI and SHAP-based interpretability analyses to identify key predictive biomarkers.
+Curated a multimodal dataset of 350+ trigeminal neuralgia patients from the TWH facial pain clinic, extracting clinical variables from EPIC EMR including demographics, pain characteristics, surgical history, and recurrence patterns. Developed machine learning classification models (XGBoost, SHAP) for individualized pain-free survival estimation and recurrence prediction, using PyRadiomics for radiomic feature extraction from high-resolution MRI and SHAP-based interpretability analyses to identify key predictive biomarkers. I also take part in weekly neurosurgical clinics, supporting patient recruitment and biospecimen collection, and examine the challenges of implementing, generalizing, and accessing neuroimaging-based prediction tools across healthcare settings.
+
+**TRACE-NeP: Tracking, Recording and Community Experience for Neuropathic Pain**
+Knowledge Translation Project, LMP 2348H Knowledge Translation and the Community, Translational Research Program | Sept – Nov 2026
+Proposed clinic partner: Comprehensive Integrated Pain Program, Toronto Western Hospital, University Health Network
+
+TRACE-NeP is a knowledge translation prototype for people living with neuropathic pain and their care teams. Between appointments, a patient records pain, attacks, medication use, and side effects, then chooses what they want to discuss. Before the visit, the clinician sees a short summary that leads with the patient's agenda, followed by a timeline of medication and symptom changes and the reasons any entry was flagged for review. The idea grew out of my trigeminal neuralgia thesis work, where a single yes-or-no surgical outcome could not capture what a treatment cost the patient to tolerate.
+
+I completed the project independently, building two prototype versions guided by the Toronto Translational Thinking Framework, the Knowledge-to-Action cycle, and CFIR. Version 2 includes a patient check-in, a clinician workspace, three fictional longitudinal cases (trigeminal neuralgia, painful diabetic neuropathy, and lumbar radiculopathy), a 15-step guided walkthrough, and a Design Trail documenting 19 design decisions and the feedback and evidence behind each. Proposed next steps include co-design with paid patient partners, a one-site feasibility pilot in trigeminal neuralgia, and a capstone developing a Trigeminal Neuralgia Medication-Burden Index (TN-MBI).
+
+[Try the interactive TRACE-NeP demo](files/apps/trace-nep-demo.html){.btn .btn-outline-primary .btn-sm target="_blank"} *Fictional patients and data only. Entries stay in your browser and reset on reload.*
+
+### Theses
+
+**Machine Learning-Based Prediction of Surgical Pain Relief in Trigeminal Neuralgia Using Pre-Surgical MRI Morphometry and Clinical Variables**
+HMB496 Senior Thesis, Hodaie Surgical Imaging Lab, Krembil Brain Institute | 2025 – 2026
+Supervisor: Mojgan Hodaie, MD, MSc, FRCSC | Institute of Medical Science, Temerty Faculty of Medicine
+
+Trigeminal neuralgia (TN) is a severe chronic neuropathic facial pain condition for which surgery is the primary option in medically refractory patients, yet clinicians lack patient-specific tools to predict who will achieve meaningful relief. This thesis developed a machine learning framework combining pre-surgical structural MRI morphometry with clinical variables. In a retrospective cohort of 335 patients from Toronto Western Hospital, T1-weighted MRI scans were processed through FreeSurfer to derive over 200 cortical thickness and subcortical volume features per patient. An XGBoost classifier, optimized with nested cross-validation and Bayesian hyperparameter tuning, predicted surgical response (≥75% pain reduction) with a ROC-AUC of 0.93 and 87% accuracy on the held-out test set. SHAP analysis identified the right transverse temporal sulcus, left lateral orbital sulcus, fourth ventricle, and left parahippocampal gyrus as top predictors, structures implicated in pain processing, affect regulation, and cerebrospinal fluid dynamics.
+
+**Utilizing Dragonfly ORS Artificial Intelligence Tools for Improved Rabbit Lung Micro-CT Scan Image Segmentation in Healthy versus Acute Lung Injury Analysis**
+ROP299Y Research Opportunity Program Thesis, Zhang Lab, St. Michael's Hospital, Unity Health Toronto | Sept 2023 – Apr 2024
+Principal Investigator: Haibo Zhang, MD | Supervisors: Cong Lu, MSc and Chris Wu, PhD Candidate | UofT Department of Anesthesiology
+
+Mechanical ventilation can cause ventilator-induced lung injury (VILI), worsening outcomes in acute respiratory distress syndrome (ARDS), and micro-CT imaging is central to studying both in preclinical models. The lab's previous manual segmentation software was slow, required per-image parameter tuning, and struggled to recognize severely injured lung tissue. This project evaluated the deep learning (U-Net), machine learning (Extra Trees), and hybrid Segmentation Wizard tools in Dragonfly ORS for automated segmentation of healthy and injured rabbit lung tissue. I analyzed 100+ micro-CT scan files, trained and iteratively retrained models on healthy and injured lungs, and compared automated against manual segmentation using lung volume and density measures, AUC-ROC, AUC-PR, and Bland-Altman agreement. I also collaborated with an ICU pediatrician on the study, assisted in surgical preparation for EIT monitoring, and monitored 6-hour ventilation protocols.
 
 ### Past Projects
 
-**Pregnancy During the COVID-19 Pandemic (PdCP) Associated with Altered Infant Brain Connectivity**
-Manning Lab, Hospital for Sick Children | January 2026
+**Pregnancy During the COVID-19 Pandemic (PdCP) Associated with Altered Infant Brain Connectivity: Evidence from a Multimodal Neurodevelopmental Pipeline**
+Research Collaborator, Manning Lab, Hospital for Sick Children (BrainHack Toronto 2026) | January 2026
+Principal Investigator: Kathryn Manning, PhD
 
-Led development of a multimodal neuroimaging pipeline linking DTI-based structural connectivity with resting-state functional connectivity to examine how prenatal COVID-19 exposure alters white-matter microstructure and functional coupling in the developing brain.
+Led development of a multimodal neuroimaging pipeline linking DTI-based structural connectivity with resting-state functional connectivity to examine how prenatal COVID-19 exposure alters white-matter microstructure and functional coupling in the developing brain. Performed atlas registration and tractography of relevant white matter tracts, computed structural and functional connectivity matrices, and identified hemispheric asymmetry patterns consistent with the prenatal stress literature.
 
 **Investigating the Representational Transformations Underlying the Learning of Exceptions in Visual Categories**
-Mack Lab, Center for Biological Timing & Cognition | Jan 2023 – Aug 2025
+Research Assistant, Mack Lab, Center for Biological Timing & Cognition | Jan 2023 – Aug 2025
+Principal Investigator: Michael Mack, PhD | Supervisor: Dory Xie, PhD
 
-Managed end-to-end participant coordination across concurrent fMRI study cohorts and conducted quality control review of 70+ MRI scans at the Toronto Neuroimaging Facility (ToNI).
-
-**Utilizing Dragonfly ORS AI Tools for Improved Rabbit Lung Micro-CT Scan Image Segmentation in VILI/ARDS Analysis**
-Zhang Lab, St. Michael's Hospital, Unity Health Toronto | Sept 2023 – Apr 2024
-
-Analyzed 100+ micro-CT scan files and implemented Dragonfly ORS and FreeSurfer software for automated lung segmentation, comparing manual and automated segmentation accuracy.
+Managed end-to-end participant coordination across concurrent fMRI study cohorts, facilitated scanning sessions at the Toronto Neuroimaging Facility (ToNI), and conducted quality control review of 70+ MRI scans.
 
 **ANGLER-FISH: An In Situ Approach to Resolve Related mRNAs in Neuronal Wiring and Cell Transplantation Models**
-Lefebvre Lab, Hospital for Sick Children | May – Sept 2023
+Summer Research Fellow, Lefebvre Lab, Hospital for Sick Children | May – Sept 2023
+Principal Investigator: Julie Lefebvre, PhD
 
-Medicine by Design Program, SSuRE Program ($10,000 Studentship Award). Implemented the ANGLER-FISH pipeline for oligonucleotide probe design and FISH labeling to map related mRNA transcripts in CNS tissues.
+Medicine by Design Program, SSuRE Program ($10,000 Studentship Award). Implemented the ANGLER-FISH pipeline for oligonucleotide probe design and FISH labeling to map related mRNA transcripts in CNS tissues, and created an immunohistochemistry mounting protocol and ImageJ analysis pipelines for retina and organoid tissue.
 
 ### Manuscript in Preparation
 
@@ -40,20 +62,30 @@ Medicine by Design Program, SSuRE Program ($10,000 Studentship Award). Implement
 
 ### Presentations & Posters
 
-- Mahmoud, J., Li, J., Garcia-Flores, E., Wolfensohn, A., Hodaie, M. *Machine Learning-Based Prediction of Pain Recurrence Following Trigeminal Neuralgia Surgery.* CRANIA Conference 2026. Upcoming July 2026. (Poster)
+- Mahmoud, J., Li, J., Garcia-Flores, E., Wolfensohn, A., Hodaie, M. *Machine Learning-Based Prediction of Pain Recurrence Following Trigeminal Neuralgia Surgery.* CRANIA Conference 2026. July 2026. (Poster)
 - Mahmoud, J., Li, J., Garcia-Flores, E., Wolfensohn, A., Hodaie, M. *Machine Learning-Based Prediction of Pain Recurrence Following Trigeminal Neuralgia Surgery.* CAN-ACN 19th Canadian Neuroscience Meeting. May 2026. (Poster)
 - Mahmoud, J., Li, J. *Machine Learning-Based Prediction of Pain Recurrence Following Trigeminal Neuralgia Surgery.* Trinity College Undergraduate Research Conference (TCURC). March 2026. (Oral)
-- Mahmoud, J., Bhatt, N., Vazquez, E., Batajoo, M., James, K. *PDCP Functional Structural Multimodal Pipeline.* BrainHack Global Toronto 2026. January 2026. (Oral)
+- Mahmoud, J.\*, Bhatt, N.\*, Vazquez, E., Batajoo, M., James, K. *PDCP Functional Structural Multimodal Pipeline.* BrainHack Global Toronto 2026. January 2026. (Oral)
 - Mahmoud, J., Lu, C., Zhang, H. *Bioimaging & Molecular Insights: Applications in Neuroscience Research.* ASSU Research Conference. 2024. (Oral)
 - Mahmoud, J., Lu, C., Zhang, H. *AI-Based Lung Segmentation in Preclinical Imaging.* UofT ROP Poster Symposium. March 2024. (Poster)
 - Mahmoud, J. *Computational Approaches to Neuroimaging Analysis.* HMB Neuroscience Symposium. Fall 2024. (Poster)
 - Mahmoud, J., Ali, I., Chou, L., Lefebvre, J. *ANGLER-FISH: Spatial Transcriptomic Approaches for mRNA Visualization.* SickKids Summer Student Research Symposium. August 2023. (Oral)
 - Mahmoud, J., Ali, I., Chou, L., Lefebvre, J. *Advances in Retinal Cell Transplantation Research.* ASSU Research Conference (ASSU URC). 2023. (Poster)
 
+\* Co-first authors.
+
 ### Academic Lecturing Invitations
 
-- Mahmoud, J. *Research in Neuroimaging and Computational Neuroscience.* NANSA Research Seminar in Neuroscience. February 2026. (Speaker & Panelist)
+- Mahmoud, J. *Graduate to Undergraduate Mentorship Program Launch.* Undergraduate Research Student Association (URSA). November 2026. (Speaker & Panelist)
 - Mahmoud, J. *Graduate Panel in Science.* Faculty of Arts & Science, First Year Learning Community, Innis College. March 2026. (Panelist)
+- Mahmoud, J. *Research in Neuroimaging and Computational Neuroscience.* NANSA Research Seminar in Neuroscience. February 2026. (Speaker & Panelist)
 - Mahmoud, J. *Human Biology Student Union (HBSU) Bi-annual Road to Research.* 2025. (Speaker)
+
+### Awards & Scholarships
+
+- Solar Panel Award, University of Toronto Trinity College Research Fund | $1,000 (2026)
+- Arts & Science Student Union (ASSU) Research Travel Award | $450 (2026)
+- Medicine by Design Studentship Award, RASI, Temerty Faculty of Medicine | $10,000 (2023)
+- UofT Scholars Program Scholarship | $8,500 (2022)
 
 A full CV can be shared upon request or as part of a specific application. Feel free to reach out on the [Contact & Collaborate](contact.html) page.

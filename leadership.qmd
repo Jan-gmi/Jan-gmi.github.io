@@ -2,10 +2,31 @@
 title: "Leadership"
 ---
 
-**Co-President, Operations, NeurotechUofT**
-Faculty of Applied Sciences & Engineering | June 2026 – Present
+**First-Year Student Representative, MHSc Translational Research Program**
+University of Toronto | 2026 – Present
 
-Leading operations for the University of Toronto's only undergraduate neuroengineering design team, coordinating planning and accountability across neuroscience, software, hardware, education, community, and research portfolios. Managing funding and sponsorship strategy, including a new collaboration with Dr. Taufik Valiante and CRANIA Lab, alongside partners at Krembil/UHN, SickKids, and the Institute of Biomedical Engineering.
+Elected to a two-year term representing the cohort to faculty and program leadership. I gather student feedback on course delivery, academic processes, and student supports, and communicate program decisions back to the cohort. I bring cohort priorities to three Program Committee meetings per academic year, help coordinate and facilitate two student town halls, and synthesise student feedback into an annual report for the Program Office identifying program strengths, areas for improvement, and actions taken in response.
+
+**Location Director, Toronto Western Hospital, CLAMPS**
+University of Toronto | 2026 – Present
+
+Represent Laboratory Medicine and Pathobiology graduate students based at Toronto Western Hospital, bringing site-specific priorities to the CLAMPS Location Director team. Plan at least two site events per academic year focused on networking, student engagement, and well-being, coordinating logistics and outreach with the CLAMPS team.
+
+**Associate President, Office of the President, University of Toronto Graduate Students' Union (UTGSU)**
+Aug 2026 – Apr 2027
+
+Lead the food security committee and coordinate implementation of the inaugural food levy, managing levy strategy, stakeholder engagement, and resource allocation for university-wide food security initiatives. Support strategic planning to align communication across course departments and student unions, and provide strategic and administrative support to the President, including committee and working group support, project coordination, reporting, and coalition building.
+
+**Teaching Assistant, HMB300 (Neurobiology of Behaviour) and HMB200 (Introduction to Neuroscience)**
+Department of Human Biology, Faculty of Arts & Science | Sept 2026 – Present
+
+Facilitate weekly online tutorials for 35+ students in a 304-student course and design engaging content on neurobiology concepts. Design, manage, and mark three iterative group experiential learning assignments with detailed per-group feedback, hold office hours, invigilate exams, and coordinate with community partners on Experiential Learning Outside the Classroom (ELOS) initiatives.
+
+**Co-President of Operations and R&D, NeurotechUofT**
+Faculty of Applied Sciences & Engineering | June 2026 – Present
+Principal Supervisors & Partners: Dr. Taufik A. Valiante, MD PhD FRCS, Dr. Luka Milosevic, PhD
+
+Leading operations for the University of Toronto's only undergraduate neuroengineering design team, a 60+ member team spanning neuroscience, software, hardware, education, community, and research portfolios. I lead R&D for two projects, **FOCUS** (AI-powered EEG neurofeedback for real-time attention-state estimation and attention training) and **IRIS** (a wearable electrooculography interface for blink-controlled communication and text entry), and led a recruitment cycle that drew 100+ applications. I run biweekly leadership meetings at CRANIA, secured $6,000 in funding through CPSIF and the SIF pitch, and manage external relationships with CRANIA, Krembil/UHN, SickKids, and the Institute of Biomedical Engineering. I also oversee technical workshops and speaker programming, including *Electrophysiology & Python 101*, *Gyroscope Mini-Arm 101*, *Beyond the Skull: Focused Ultrasound & Brain-Computer Interfaces*, and the *Neurotechnology & Medical Devices Fireside Chat*, which together drew 180+ attendances.
 
 **Executive Advisor, UofT Undergraduate Research Student Association (URSA)**
 Sept 2025 – Apr 2026
@@ -35,10 +56,10 @@ Designed and led weekly structured learning sessions and one-on-one support for 
 **Registered Study Group Leader, Academic Success Centre**
 Ran weekly collaborative review sessions for PSL300H1, BIO230H1, JHA410H1, and HMB204H1, developing practice problems and supporting students in real time.
 
-**Patient Visitor Volunteer, Toronto Western Hospital, University Health Network**
+**Hospital Elder Life Program (HELP) Volunteer, Toronto Western Hospital, University Health Network**
 Feb 2026 – Present
 
-Support inpatient experience by providing companionship, conversation, and patient-centred social interaction; assist medically stable patients with supervised walks and liaise with nursing and clinical staff on patient and visitor concerns.
+Support inpatients by providing companionship, conversation, and patient-centred social interaction, working bedside with elderly patients living with dementia or delirium on geriatric wards. Track cognitive and physical status throughout visits, document changes, and communicate observations to nursing and clinical staff while supporting patient dignity and autonomy.
 
 **Head Swim Instructor & Lifeguard, UofT Hart House Fitness & Aquatics**
 2022 – 2024
