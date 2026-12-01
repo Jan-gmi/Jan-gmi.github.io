@@ -1,0 +1,57 @@
+---
+title: "Theses"
+---
+
+## HMB496 Senior Thesis
+
+**Machine Learning-Based Prediction of Surgical Pain Relief in Trigeminal Neuralgia Using Pre-Surgical MRI Morphometry and Clinical Variables**
+Hodaie Surgical Imaging Lab, Krembil Brain Institute, Toronto Western Hospital | 2025 – 2026
+Supervisor: Mojgan Hodaie, MD, MSc, FRCSC | Institute of Medical Science, Temerty Faculty of Medicine
+
+In a retrospective cohort of 335 patients, I combined FreeSurfer-derived MRI morphometry (200+ features per patient) with clinical variables to predict surgical response (≥75% pain reduction). An XGBoost classifier tuned with nested cross-validation reached a ROC-AUC of 0.93 and 87% accuracy on the held-out test set, and SHAP analysis highlighted temporal, orbital, ventricular, and parahippocampal regions implicated in pain processing.
+
+```{=html}
+<div class="page-viewer" aria-label="HMB496 senior thesis, 19 pages">
+<img src="files/pages/hmb496-01.jpg" alt="HMB496 senior thesis, page 1 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-02.jpg" alt="HMB496 senior thesis, page 2 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-03.jpg" alt="HMB496 senior thesis, page 3 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-04.jpg" alt="HMB496 senior thesis, page 4 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-05.jpg" alt="HMB496 senior thesis, page 5 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-06.jpg" alt="HMB496 senior thesis, page 6 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-07.jpg" alt="HMB496 senior thesis, page 7 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-08.jpg" alt="HMB496 senior thesis, page 8 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-09.jpg" alt="HMB496 senior thesis, page 9 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-10.jpg" alt="HMB496 senior thesis, page 10 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-11.jpg" alt="HMB496 senior thesis, page 11 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-12.jpg" alt="HMB496 senior thesis, page 12 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-13.jpg" alt="HMB496 senior thesis, page 13 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-14.jpg" alt="HMB496 senior thesis, page 14 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-15.jpg" alt="HMB496 senior thesis, page 15 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-16.jpg" alt="HMB496 senior thesis, page 16 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-17.jpg" alt="HMB496 senior thesis, page 17 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-18.jpg" alt="HMB496 senior thesis, page 18 of 19" loading="lazy" draggable="false">
+<img src="files/pages/hmb496-19.jpg" alt="HMB496 senior thesis, page 19 of 19" loading="lazy" draggable="false">
+</div>
+```
+
+## ROP299Y Research Opportunity Program Thesis
+
+**Utilizing Dragonfly ORS Artificial Intelligence Tools for Improved Rabbit Lung Micro-CT Scan Image Segmentation in Healthy versus Acute Lung Injury Analysis**
+Zhang Lab, St. Michael's Hospital, Unity Health Toronto | Sept 2023 – Apr 2024
+Principal Investigator: Haibo Zhang, MD | Supervisors: Cong Lu, MSc and Chris Wu, PhD Candidate | UofT Department of Anesthesiology
+
+This project evaluated the deep learning (U-Net), machine learning (Extra Trees), and hybrid Segmentation Wizard tools in Dragonfly ORS for automated segmentation of healthy and ventilator-injured rabbit lungs on micro-CT, comparing them against the lab's previous manual workflow using lung volume and density measures, AUC-ROC, AUC-PR, and Bland-Altman agreement.
+
+```{=html}
+<div class="page-viewer" aria-label="ROP299Y thesis, 9 pages">
+<img src="files/pages/rop299-01.jpg" alt="ROP299Y thesis, page 1 of 9" loading="lazy" draggable="false">
+<img src="files/pages/rop299-02.jpg" alt="ROP299Y thesis, page 2 of 9" loading="lazy" draggable="false">
+<img src="files/pages/rop299-03.jpg" alt="ROP299Y thesis, page 3 of 9" loading="lazy" draggable="false">
+<img src="files/pages/rop299-04.jpg" alt="ROP299Y thesis, page 4 of 9" loading="lazy" draggable="false">
+<img src="files/pages/rop299-05.jpg" alt="ROP299Y thesis, page 5 of 9" loading="lazy" draggable="false">
+<img src="files/pages/rop299-06.jpg" alt="ROP299Y thesis, page 6 of 9" loading="lazy" draggable="false">
+<img src="files/pages/rop299-07.jpg" alt="ROP299Y thesis, page 7 of 9" loading="lazy" draggable="false">
+<img src="files/pages/rop299-08.jpg" alt="ROP299Y thesis, page 8 of 9" loading="lazy" draggable="false">
+<img src="files/pages/rop299-09.jpg" alt="ROP299Y thesis, page 9 of 9" loading="lazy" draggable="false">
+</div>
+```

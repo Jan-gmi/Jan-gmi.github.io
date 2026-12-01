@@ -3,6 +3,7 @@ project:
   output-dir: docs
   resources:
     - files/apps/
+    - files/pages/
 
 website:
   title: "Jana Mahmoud"
@@ -17,6 +18,10 @@ website:
         text: CRANIA Conference
       - href: research.html
         text: Research
+      - href: tracenep.html
+        text: TRACE-NeP
+      - href: theses.html
+        text: Theses
       - href: leadership.html
         text: Leadership
       - href: contact.html
@@ -26,4 +31,5 @@ format:
   html:
     theme: cosmo
     css: styles_v2.css
+    include-after-body: viewer-guard.html
     toc: false

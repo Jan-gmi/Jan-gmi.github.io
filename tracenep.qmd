@@ -1,0 +1,39 @@
+---
+title: "TRACE-NeP"
+subtitle: "Tracking, Recording and Community Experience for Neuropathic Pain"
+---
+
+TRACE-NeP is a knowledge translation prototype for people living with neuropathic pain and their care teams. Between appointments, a patient records pain, attacks, medication use, and side effects, then chooses what they want to discuss. Before the visit, the clinician sees a short summary that leads with the patient's agenda, followed by a timeline of medication and symptom changes and the reasons any entry was flagged for review. The idea grew out of my trigeminal neuralgia thesis work, where a single yes-or-no surgical outcome could not capture what a treatment cost the patient to tolerate.
+
+I completed the project independently for LMP 2348H Knowledge Translation and the Community in the Translational Research Program (Sept – Nov 2026), building two prototype versions guided by the Toronto Translational Thinking Framework, the Knowledge-to-Action cycle, and CFIR. The proposed clinic partner is the Comprehensive Integrated Pain Program at Toronto Western Hospital, University Health Network. Proposed next steps include co-design with paid patient partners, a one-site feasibility pilot in trigeminal neuralgia, and a capstone developing a Trigeminal Neuralgia Medication-Burden Index (TN-MBI).
+
+## Interactive Demo
+
+Version 2 includes a patient check-in, a clinician workspace, three fictional longitudinal cases, a 15-step guided walkthrough, and a Design Trail documenting 19 design decisions. Switch between views with the buttons at the top, or start the guided walkthrough in the bottom corner. *All patients and data are fictional; entries stay in your browser and reset on reload.*
+
+<iframe class="embed-frame embed-app" src="files/apps/trace-nep-demo.html" title="TRACE-NeP interactive demo" loading="lazy"></iframe>
+
+## Project Proposal
+
+```{=html}
+<div class="page-viewer" aria-label="TRACE-NeP project proposal, 18 pages">
+<img src="files/pages/tracenep-01.jpg" alt="TRACE-NeP project proposal, page 1 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-02.jpg" alt="TRACE-NeP project proposal, page 2 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-03.jpg" alt="TRACE-NeP project proposal, page 3 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-04.jpg" alt="TRACE-NeP project proposal, page 4 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-05.jpg" alt="TRACE-NeP project proposal, page 5 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-06.jpg" alt="TRACE-NeP project proposal, page 6 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-07.jpg" alt="TRACE-NeP project proposal, page 7 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-08.jpg" alt="TRACE-NeP project proposal, page 8 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-09.jpg" alt="TRACE-NeP project proposal, page 9 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-10.jpg" alt="TRACE-NeP project proposal, page 10 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-11.jpg" alt="TRACE-NeP project proposal, page 11 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-12.jpg" alt="TRACE-NeP project proposal, page 12 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-13.jpg" alt="TRACE-NeP project proposal, page 13 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-14.jpg" alt="TRACE-NeP project proposal, page 14 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-15.jpg" alt="TRACE-NeP project proposal, page 15 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-16.jpg" alt="TRACE-NeP project proposal, page 16 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-17.jpg" alt="TRACE-NeP project proposal, page 17 of 18" loading="lazy" draggable="false">
+<img src="files/pages/tracenep-18.jpg" alt="TRACE-NeP project proposal, page 18 of 18" loading="lazy" draggable="false">
+</div>
+```

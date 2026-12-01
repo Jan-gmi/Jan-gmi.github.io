@@ -54,3 +54,42 @@ img {
     margin-right: -8px;
   }
 }
+
+/* embedded demo app */
+.embed-frame {
+  display: block;
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin: 12px 0 6px;
+  background: #fff;
+}
+.embed-app { height: 860px; }
+
+/* scrollable page viewer for theses and proposal (page images, no download link) */
+.page-viewer {
+  height: 900px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #e9ecef;
+  padding: 12px;
+  margin: 12px 0 6px;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.page-viewer img {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto 12px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .embed-app { height: 720px; }
+  .page-viewer { height: 600px; padding: 6px; }
+}
